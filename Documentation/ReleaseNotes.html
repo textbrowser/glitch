@@ -8,26 +8,14 @@
 	  by ignoring visited objects.</li>
 	<li>Create the local glitch directory before issuing
 	  QSettings::setPath().</li>
-	<li>Initialize preferences/QT_STYLE_OVERRIDE to Fusion on
-	  MacOS and Windows if the setting is not defined.</li>
 	<li>Inspect proxy objects in glitch_object::cloneWires().</li>
-	<li>MacOS deployment target (QMAKE_MACOSX_DEPLOYMENT_TARGET) is
-	  now 14.4 for Apple Silicon.</li>
-	<li>New swifty version-download file.</li>
-	<li>Prefer QDir::mkpath() for creating the local glitch
-	  directories.</li>
 	<li>Prevent negative sizes in glitch_object::setProperties().
 	  Minimum of QSize(5, 5).</li>
 	<li>QPoint::isNull() is true if an object is located at (0, 0).
 	  A redo-undo event in glitch_alignment will not be recorded
 	  correctly for a widget positioned at (0, 0).</li>
-	<li>Removed CocoaInitializer from MacOS.</li>
-	<li>Some QAction objects will be children of the menus in which the
-	  objects reside.</li>
 	<li>The QJniObject object in main() must be valid before
 	  issuing callMethod().</li>
-	<li>The member m_index in glitch_canvas_settings_item_delegate is now
-	  a QPersistentModelIndex instead of a QModelIndex.</li>
 	<li>Validate glitch_ui::mainWindow().</li>
 	<li>Verify that preferences/QT_STYLE_OVERRIDE exists in
 	  QStyleFactory::keys() before setting QT_STYLE_OVERRIDE.</li>
@@ -38,6 +26,18 @@
     <p>
       <b>New</b>
       <ul>
+	<li>Initialize preferences/QT_STYLE_OVERRIDE to Fusion on
+	  MacOS and Windows if the setting is not defined.</li>
+	<li>MacOS deployment target (QMAKE_MACOSX_DEPLOYMENT_TARGET) is
+	  now 14.4 for Apple Silicon.</li>
+	<li>New swifty version-download file.</li>
+	<li>Prefer QDir::mkpath() for creating the local glitch
+	  directories.</li>
+	<li>Removed CocoaInitializer from MacOS.</li>
+	<li>Some QAction objects will be children of the menus in which the
+	  objects reside.</li>
+	<li>The member m_index in glitch_canvas_settings_item_delegate is now
+	  a QPersistentModelIndex instead of a QModelIndex.</li>
 	<li>Yet another LTS release: Kubuntu 26.04 AMD64,
 	  MacOS 15 Universal,
 	  PiOS 13 ARM64,
