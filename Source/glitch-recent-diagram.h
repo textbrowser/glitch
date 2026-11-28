@@ -48,14 +48,12 @@ class glitch_recent_diagram: public QWidgetAction
 
     QFileInfo const fileInfo(m_fileName);
 
-    if(!fileInfo.exists() || !fileInfo.isReadable())
+    if(!fileInfo.exists() || !fileInfo.isFile() || !fileInfo.isReadable())
       {
 	m_label->setStyleSheet("QLabel {color: rgb(240, 128, 128);}");
-
-	if(!fileInfo.exists())
-	  m_label->setToolTip(tr("File does not exist."));
-	else
-	  m_label->setToolTip(tr("File is not readable."));
+	m_label->setToolTip
+	  (tr("File is invalid. "
+	      "The file must be an existing, readable, and regular file."));
       }
 
     m_layout = new QHBoxLayout(m_widget);

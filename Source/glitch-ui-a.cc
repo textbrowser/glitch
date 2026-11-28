@@ -1266,15 +1266,14 @@ void glitch_ui::prepareRecentFiles(void)
 	{
 	  QFileInfo const fileInfo(action->fileName());
 
-	  if(!fileInfo.exists() || !fileInfo.isReadable())
+	  if(!fileInfo.exists() || !fileInfo.isFile() || !fileInfo.isReadable())
 	    {
 	      action->label()->setStyleSheet
 		("QLabel {color: rgb(240, 128, 128);}");
-
-	      if(!fileInfo.exists())
-		action->label()->setToolTip(tr("File does not exist."));
-	      else
-		action->label()->setToolTip(tr("File is not readable."));
+	      action->label()->setToolTip
+		(tr("File is invalid. "
+		    "The file must be an existing, readable, "
+		    "and regular file."));
 	    }
 	  else
 	    {
