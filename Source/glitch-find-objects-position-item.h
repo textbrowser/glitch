@@ -55,6 +55,9 @@ class glitch_find_objects_position_item: public QObject, public QTreeWidgetItem
 
   bool operator<(const QTreeWidgetItem &other) const
   {
+    if(!treeWidget())
+      return QTreeWidgetItem::operator<(other);
+
     auto const i = treeWidget()->sortColumn();
 
     switch(static_cast<glitch_find_objects::Columns> (i))
