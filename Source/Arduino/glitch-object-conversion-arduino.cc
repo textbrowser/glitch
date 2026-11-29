@@ -241,31 +241,29 @@ void glitch_object_conversion_arduino::setConversionType
   setName(m_text);
 }
 
-void glitch_object_conversion_arduino::setConversionType(const QString &ct)
+void glitch_object_conversion_arduino::setConversionType(const QString &string)
 {
-  auto const conversionType(ct.toLower());
-
-  if(conversionType.contains("(uint8_t)"))
+  if(string.contains("(uint8_t)", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::UINT8_T);
-  else if(conversionType.contains("(uint16_t)"))
+  else if(string.contains("(uint16_t)", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::UINT16_T);
-  else if(conversionType.contains("(uint32_t)"))
+  else if(string.contains("(uint32_t)", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::UINT32_T);
-  else if(conversionType.contains("(unsigned int)"))
+  else if(string.contains("(unsigned int)", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::UNSIGNED_INT);
-  else if(conversionType.contains("(unsigned long)"))
+  else if(string.contains("(unsigned long)", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::UNSIGNED_LONG);
-  else if(conversionType.contains("byte"))
+  else if(string.contains("byte", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::BYTE);
-  else if(conversionType.contains("char"))
+  else if(string.contains("char", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::CHAR);
-  else if(conversionType.contains("float"))
+  else if(string.contains("float", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::FLOAT);
-  else if(conversionType.contains("int"))
+  else if(string.contains("int", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::INT);
-  else if(conversionType.contains("long"))
+  else if(string.contains("long", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::LONG);
-  else if(conversionType.contains("word"))
+  else if(string.contains("word", Qt::CaseInsensitive))
     setConversionType(ConversionTypes::WORD);
   else
     setConversionType(ConversionTypes::UNSIGNED_INT);

@@ -65,7 +65,7 @@ class glitch_object_conversion_arduino:
   static glitch_object_conversion_arduino *createFromValues
     (const QMap<QString, QVariant> &values, QString &error, QWidget *parent);
   void save(const QSqlDatabase &db, QString &error);
-  void setConversionType(const QString &ct);
+  void setConversionType(const QString &string);
 
  private:
   glitch_object_conversion_arduino(QWidget *parent);
