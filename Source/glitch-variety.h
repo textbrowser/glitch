@@ -41,6 +41,8 @@ class QWidget;
 class glitch_variety
 {
  public:
+  QPoint static NULL_POINT;
+  QPointF static NULL_POINTF;
   static QPainter::RenderHints renderHints(void);
   static QPointF dbPointToPointF(const QString &text);
   static QString homePath(void);

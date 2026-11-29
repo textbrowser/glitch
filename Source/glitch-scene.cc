@@ -1382,7 +1382,7 @@ void glitch_scene::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 	}
     }
 
-  if(event && m_lastScenePos.isNull() == false)
+  if(event && glitch_variety::NULL_POINTF != m_lastScenePos)
     {
       prepareBackgroundForMove(true);
 
@@ -1505,7 +1505,7 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 
   if(m_toolsOperation == glitch_tools::Operations::SELECT)
     {
-      m_lastScenePos = QPointF();
+      m_lastScenePos = glitch_variety::NULL_POINTF;
       m_movedPoints.clear();
       prepareBackgroundForMove(false);
     }
@@ -1542,7 +1542,7 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 		    {
 		      // Select Mode
 
-		      m_lastScenePos = QPointF();
+		      m_lastScenePos = glitch_variety::NULL_POINTF;
 		      m_movedPoints.clear();
 		      prepareBackgroundForMove(false);
 		    }
@@ -1654,7 +1654,7 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 	     parent->isSelected());
 	  parent->setSelected(true);
 
-	  if(!m_lastScenePos.isNull())
+	  if(glitch_variety::NULL_POINTF != m_lastScenePos)
 	    {
 	      foreach(auto i, selectedItems())
 		{
@@ -1681,7 +1681,7 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 
 void glitch_scene::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 {
-  m_lastScenePos = QPointF();
+  m_lastScenePos = glitch_variety::NULL_POINTF;
   setProperty("drag-and-copy", false);
 
   if(glitch_variety::keyboardModifiers() & Qt::ControlModifier)

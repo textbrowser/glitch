@@ -41,6 +41,9 @@
 #include "glitch-variety.h"
 #include "glitch-view.h"
 
+QPoint glitch_variety::NULL_POINT = QPoint(-1000, -1000);
+QPointF glitch_variety::NULL_POINTF = QPointF(-1000.0, -1000.0);
+
 QPainter::RenderHints glitch_variety::renderHints(void)
 {
   return QPainter::Antialiasing |
