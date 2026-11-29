@@ -96,13 +96,11 @@ class glitch_object_digital_io_arduino:
       }
   }
 
-  static Type stringToIOType(const QString &s)
+  static Type stringToIOType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("read"))
+    if(string.contains("read", Qt::CaseInsensitive))
       return Type::READ;
-    else if(string.contains("write"))
+    else if(string.contains("write", Qt::CaseInsensitive))
       return Type::WRITE;
     else
       return Type::PIN_MODE;

@@ -148,25 +148,23 @@ class glitch_object_mathematics_arduino:
       }
   }
 
-  static Type stringToMathematicsType(const QString &s)
+  static Type stringToMathematicsType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("abs"))
+    if(string.contains("abs", Qt::CaseInsensitive))
       return Type::ABS;
-    else if(string.contains("constrain"))
+    else if(string.contains("constrain", Qt::CaseInsensitive))
       return Type::CONSTRAIN;
-    else if(string.contains("map"))
+    else if(string.contains("map", Qt::CaseInsensitive))
       return Type::MAP;
-    else if(string.contains("max"))
+    else if(string.contains("max", Qt::CaseInsensitive))
       return Type::MAX;
-    else if(string.contains("min"))
+    else if(string.contains("min", Qt::CaseInsensitive))
       return Type::MIN;
-    else if(string.contains("pow"))
+    else if(string.contains("pow", Qt::CaseInsensitive))
       return Type::POW;
-    else if(string.contains("sqrt"))
+    else if(string.contains("sqrt", Qt::CaseInsensitive))
       return Type::SQRT;
-    else if(string.contains("sq"))
+    else if(string.contains("sq", Qt::CaseInsensitive))
       return Type::SQ;
     else
       return Type::ABS;

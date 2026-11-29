@@ -137,21 +137,19 @@ class glitch_object_bits_and_bytes_arduino:
       }
   }
 
-  static Type stringToType(const QString &s)
+  static Type stringToType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("bitclear"))
+    if(string.contains("bitclear", Qt::CaseInsensitive))
       return Type::BIT_CLEAR;
-    else if(string.contains("bitread"))
+    else if(string.contains("bitread", Qt::CaseInsensitive))
       return Type::BIT_READ;
-    else if(string.contains("bitset"))
+    else if(string.contains("bitset", Qt::CaseInsensitive))
       return Type::BIT_SET;
-    else if(string.contains("bitwrite"))
+    else if(string.contains("bitwrite", Qt::CaseInsensitive))
       return Type::BIT_WRITE;
-    else if(string.contains("highbyte"))
+    else if(string.contains("highbyte", Qt::CaseInsensitive))
       return Type::HIGH_BYTE;
-    else if(string.contains("lowbyte"))
+    else if(string.contains("lowbyte", Qt::CaseInsensitive))
       return Type::LOW_BYTE;
     else
       return Type::BIT;

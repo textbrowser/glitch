@@ -83,11 +83,9 @@ class glitch_object_utilities_arduino: public glitch_object_simple_text_arduino
       }
   }
 
-  static Type stringToUtilitiesType(const QString &s)
+  static Type stringToUtilitiesType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("sizeof"))
+    if(string.contains("sizeof", Qt::CaseInsensitive))
       return Type::SIZEOF;
     else
       return Type::SIZEOF;

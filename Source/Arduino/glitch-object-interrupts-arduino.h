@@ -114,17 +114,15 @@ class glitch_object_interrupts_arduino:
       }
   }
 
-  static Type stringToInterruptsType(const QString &s)
+  static Type stringToInterruptsType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("attachinterrupt"))
+    if(string.contains("attachinterrupt", Qt::CaseInsensitive))
       return Type::ATTACH_INTERRUPT;
-    else if(string.contains("detachinterrupt"))
+    else if(string.contains("detachinterrupt", Qt::CaseInsensitive))
       return Type::DETACH_INTERRUPT;
-    else if(string.contains("nointerrupts"))
+    else if(string.contains("nointerrupts", Qt::CaseInsensitive))
       return Type::NO_INTERRUPTS;
-    else if(string.contains("interrupts"))
+    else if(string.contains("interrupts", Qt::CaseInsensitive))
       return Type::INTERRUPTS;
     else
       return Type::ATTACH_INTERRUPT;

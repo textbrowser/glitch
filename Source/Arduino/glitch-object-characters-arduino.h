@@ -187,33 +187,31 @@ class glitch_object_characters_arduino:
       }
   }
 
-  static Type stringToCharactersType(const QString &s)
+  static Type stringToCharactersType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("isalphanumeric"))
+    if(string.contains("isalphanumeric", Qt::CaseInsensitive))
       return Type::IS_ALPHA_NUMERIC;
-    else if(string.contains("isascii"))
+    else if(string.contains("isascii", Qt::CaseInsensitive))
       return Type::IS_ASCII;
-    else if(string.contains("iscontrol"))
+    else if(string.contains("iscontrol", Qt::CaseInsensitive))
       return Type::IS_CONTROL;
-    else if(string.contains("isdigit"))
+    else if(string.contains("isdigit", Qt::CaseInsensitive))
       return Type::IS_DIGIT;
-    else if(string.contains("isgraph"))
+    else if(string.contains("isgraph", Qt::CaseInsensitive))
       return Type::IS_GRAPH;
-    else if(string.contains("ishexadecimaldigit"))
+    else if(string.contains("ishexadecimaldigit", Qt::CaseInsensitive))
       return Type::IS_HEXADECIMAL_DIGIT;
-    else if(string.contains("islowercase"))
+    else if(string.contains("islowercase", Qt::CaseInsensitive))
       return Type::IS_LOWER_CASE;
-    else if(string.contains("isprintable"))
+    else if(string.contains("isprintable", Qt::CaseInsensitive))
       return Type::IS_PRINTABLE;
-    else if(string.contains("ispunct"))
+    else if(string.contains("ispunct", Qt::CaseInsensitive))
       return Type::IS_PUNCT;
-    else if(string.contains("isspace"))
+    else if(string.contains("isspace", Qt::CaseInsensitive))
       return Type::IS_SPACE;
-    else if(string.contains("isuppercase"))
+    else if(string.contains("isuppercase", Qt::CaseInsensitive))
       return Type::IS_UPPER_CASE;
-    else if(string.contains("iswhitespace"))
+    else if(string.contains("iswhitespace", Qt::CaseInsensitive))
       return Type::IS_WHITESPACE;
     else
       return Type::IS_ALPHA;

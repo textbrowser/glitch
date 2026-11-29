@@ -56,8 +56,13 @@ class glitch_object_simple_text_arduino: public glitch_object
   virtual void addActions(QMenu &menu)
   {
     addDefaultActions(menu);
-    m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
-    menu.addSeparator();
+
+    if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+
+    if(!menu.actions().isEmpty())
+      menu.addSeparator();
+
     prepareTransformationMenu(menu.addMenu(tr("Transform")));
   }
 

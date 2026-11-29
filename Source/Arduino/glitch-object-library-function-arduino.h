@@ -51,8 +51,13 @@ class glitch_object_library_function_arduino:
   void addActions(QMenu &menu)
   {
     addDefaultActions(menu);
-    m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
-    menu.addSeparator();
+
+    if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+
+    if(!menu.actions().isEmpty())
+      menu.addSeparator();
+
     menu.addAction
       (tr("Function &Name..."), this, SLOT(slotSetFunctionName(void)));
 

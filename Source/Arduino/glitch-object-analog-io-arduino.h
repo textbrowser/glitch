@@ -104,15 +104,13 @@ class glitch_object_analog_io_arduino: public glitch_object_simple_text_arduino
       }
   }
 
-  static Type stringToIOType(const QString &s)
+  static Type stringToIOType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("readresolution"))
+    if(string.contains("readresolution", Qt::CaseInsensitive))
       return Type::READ_RESOLUTION;
-    else if(string.contains("reference"))
+    else if(string.contains("reference", Qt::CaseInsensitive))
       return Type::REFERENCE;
-    else if(string.contains("write"))
+    else if(string.contains("write", Qt::CaseInsensitive))
       return Type::WRITE;
     else
       return Type::READ;

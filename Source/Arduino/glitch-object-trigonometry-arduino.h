@@ -102,15 +102,13 @@ class glitch_object_trigonometry_arduino:
       }
   }
 
-  static Types stringToTrigonometryType(const QString &s)
+  static Types stringToTrigonometryType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("cos"))
+    if(string.contains("cos", Qt::CaseInsensitive))
       return Types::COS;
-    else if(string.contains("sin"))
+    else if(string.contains("sin", Qt::CaseInsensitive))
       return Types::SIN;
-    else if(string.contains("tan"))
+    else if(string.contains("tan", Qt::CaseInsensitive))
       return Types::TAN;
     else
       return Types::COS;

@@ -109,17 +109,15 @@ class glitch_object_time_arduino: public glitch_object_simple_text_arduino
       }
   }
 
-  static Type stringToTimeType(const QString &s)
+  static Type stringToTimeType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("delaymicroseconds"))
+    if(string.contains("delaymicroseconds", Qt::CaseInsensitive))
       return Type::DELAY_MICROSECONDS;
-    else if(string.contains("delay"))
+    else if(string.contains("delay", Qt::CaseInsensitive))
       return Type::DELAY;
-    else if(string.contains("micros"))
+    else if(string.contains("micros", Qt::CaseInsensitive))
       return Type::MICROS;
-    else if(string.contains("millis"))
+    else if(string.contains("millis", Qt::CaseInsensitive))
       return Type::MILLIS;
     else
       return Type::DELAY;

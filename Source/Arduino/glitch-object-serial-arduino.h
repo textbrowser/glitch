@@ -254,45 +254,43 @@ class glitch_object_serial_arduino: public glitch_object_simple_text_arduino
       }
   }
 
-  static Type stringToSerialType(const QString &s)
+  static Type stringToSerialType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("availableforwrite"))
+    if(string.contains("availableforwrite", Qt::CaseInsensitive))
       return Type::AVAILABLE_FOR_WRITE;
-    else if(string.contains("begin"))
+    else if(string.contains("begin", Qt::CaseInsensitive))
       return Type::BEGIN;
-    else if(string.contains("end"))
+    else if(string.contains("end", Qt::CaseInsensitive))
       return Type::END;
-    else if(string.contains("finduntil"))
+    else if(string.contains("finduntil", Qt::CaseInsensitive))
       return Type::FIND_UNTIL;
-    else if(string.contains("find"))
+    else if(string.contains("find", Qt::CaseInsensitive))
       return Type::FIND;
-    else if(string.contains("flush"))
+    else if(string.contains("flush", Qt::CaseInsensitive))
       return Type::FLUSH;
-    else if(string.contains("parsefloat"))
+    else if(string.contains("parsefloat", Qt::CaseInsensitive))
       return Type::PARSE_FLOAT;
-    else if(string.contains("parseint"))
+    else if(string.contains("parseint", Qt::CaseInsensitive))
       return Type::PARSE_INT;
-    else if(string.contains("peek"))
+    else if(string.contains("peek", Qt::CaseInsensitive))
       return Type::PEEK;
-    else if(string.contains("println"))
+    else if(string.contains("println", Qt::CaseInsensitive))
       return Type::PRINTLN;
-    else if(string.contains("print"))
+    else if(string.contains("print", Qt::CaseInsensitive))
       return Type::PRINT;
-    else if(string.contains("readbytesuntil"))
+    else if(string.contains("readbytesuntil", Qt::CaseInsensitive))
       return Type::READ_BYTES_UNTIL;
-    else if(string.contains("readbytes"))
+    else if(string.contains("readbytes", Qt::CaseInsensitive))
       return Type::READ_BYTES;
-    else if(string.contains("readstringuntil"))
+    else if(string.contains("readstringuntil", Qt::CaseInsensitive))
       return Type::READ_STRING_UNTIL;
-    else if(string.contains("readstring"))
+    else if(string.contains("readstring", Qt::CaseInsensitive))
       return Type::READ_STRING;
-    else if(string.contains("read"))
+    else if(string.contains("read", Qt::CaseInsensitive))
       return Type::READ;
-    else if(string.contains("settimeout"))
+    else if(string.contains("settimeout", Qt::CaseInsensitive))
       return Type::SET_TIMEOUT;
-    else if(string.contains("write"))
+    else if(string.contains("write", Qt::CaseInsensitive))
       return Type::WRITE;
     else
       return Type::AVAILABLE;

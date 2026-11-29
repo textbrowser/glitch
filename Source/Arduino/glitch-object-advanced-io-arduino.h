@@ -173,21 +173,19 @@ class glitch_object_advanced_io_arduino:
       }
   }
 
-  static Type stringToIOType(const QString &s)
+  static Type stringToIOType(const QString &string)
   {
-    auto const string(s.toLower());
-
-    if(string.contains("notone"))
+    if(string.contains("notone", Qt::CaseInsensitive))
       return Type::NO_TONE;
-    else if(string.contains("pulseinlong"))
+    else if(string.contains("pulseinlong", Qt::CaseInsensitive))
       return Type::PULSE_IN_LONG;
-    else if(string.contains("pulsein"))
+    else if(string.contains("pulsein", Qt::CaseInsensitive))
       return Type::PULSE_IN;
-    else if(string.contains("shiftin"))
+    else if(string.contains("shiftin", Qt::CaseInsensitive))
       return Type::SHIFT_IN;
-    else if(string.contains("shiftout"))
+    else if(string.contains("shiftout", Qt::CaseInsensitive))
       return Type::SHIFT_OUT;
-    else if(string.contains("tone"))
+    else if(string.contains("tone", Qt::CaseInsensitive))
       return Type::TONE;
     else
       return Type::NO_TONE;
