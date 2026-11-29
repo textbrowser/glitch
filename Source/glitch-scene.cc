@@ -1945,7 +1945,9 @@ void glitch_scene::purgeRedoUndoProxies(void)
 
 void glitch_scene::recordProxyOrder(glitch_proxy_widget *proxy)
 {
-  if(!proxy || proxy->isMandatory() || proxy->pos().isNull())
+  if(!proxy ||
+     glitch_variety::NULL_POINTF == proxy->pos() ||
+     proxy->isMandatory())
     return;
   else if(proxy->object() &&
 	  proxy->object()->objectType().startsWith("decoration"))
