@@ -70,6 +70,7 @@ class glitch_find_objects: public QDialog
   glitch_collapse_expand_tool_button *m_collapse;
   void find(QTreeWidgetItem *i, const QSet<qint64> &ids, glitch_object *object);
   void find(const QSet<qint64> &ids);
+  void showEvent(QShowEvent *event);
 
  private slots:
   void slotCustomContextMenuRequested(const QPoint &point);

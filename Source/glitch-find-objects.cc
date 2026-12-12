@@ -185,6 +185,14 @@ void glitch_find_objects::find(const QSet<qint64> &ids)
   QApplication::restoreOverrideCursor();
 }
 
+void glitch_find_objects::showEvent(QShowEvent *event)
+{
+  QDialog::showEvent(event);
+
+  if(!m_synchronizeTimer.isActive())
+    m_synchronizeTimer.start();
+}
+
 void glitch_find_objects::slotCustomContextMenuRequested(const QPoint &point)
 {
   auto item = static_cast<glitch_find_objects_position_item *>
@@ -298,7 +306,8 @@ void glitch_find_objects::slotSearch(void)
 
 void glitch_find_objects::slotSynchronize(void)
 {
-  m_synchronizeTimer.start();
+  if(!isVisible())
+    m_synchronizeTimer.start();
 }
 
 void glitch_find_objects::slotSynchronizeImplementation(void)
