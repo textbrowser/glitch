@@ -1213,9 +1213,11 @@ void glitch_scene::keyPressEvent(QKeyEvent *event)
 	    if(!object)
 	      continue;
 
-	    if(qobject_cast<QLineEdit *> (object->focusWidget()) &&
-	       qobject_cast<QLineEdit *> (object->focusWidget())->
-	       isReadOnly() == false)
+	    if(qobject_cast<QComboBox *> (object->focusWidget()))
+	      goto done_label;
+	    else if(qobject_cast<QLineEdit *> (object->focusWidget()) &&
+		    qobject_cast<QLineEdit *> (object->focusWidget())->
+		    isReadOnly() == false)
 	      goto done_label;
 	    else if(qobject_cast<QPlainTextEdit *> (object->focusWidget()) &&
 		    qobject_cast<QPlainTextEdit *> (object->focusWidget())->
