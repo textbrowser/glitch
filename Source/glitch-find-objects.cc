@@ -78,10 +78,10 @@ glitch_find_objects::glitch_find_objects(QWidget *parent):QDialog(parent)
 	  SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)),
 	  this,
 	  SLOT(slotItemDoubleClicked(QTreeWidgetItem *, int)));
-  connect(parent,
-	  SIGNAL(destroyed(void)),
-	  this,
-	  SLOT(deleteLater(void)));
+  parent ? connect(parent,
+		   SIGNAL(destroyed(void)),
+		   this,
+		   SLOT(deleteLater(void))) : false;
   m_collapse = new glitch_collapse_expand_tool_button(m_ui.tree);
   m_searchTimer.setInterval(100);
   m_searchTimer.setSingleShot(true);
