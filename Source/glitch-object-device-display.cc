@@ -472,7 +472,7 @@ void glitch_object_device_display::slotReadDevice(void)
       auto const url(m_device->property("device_url").toUrl());
 
       qobject_cast<QSslSocket *> (m_device)->connectToHostEncrypted
-	(url.host(), url.port());
+	(url.host(), url.port(0));
       qobject_cast<QSslSocket *> (m_device)->ignoreSslErrors();
       return;
     }
@@ -483,7 +483,7 @@ void glitch_object_device_display::slotReadDevice(void)
       auto const url(m_device->property("device_url").toUrl());
 
       qobject_cast<QTcpSocket *> (m_device)->connectToHost
-	(url.host(), url.port(), QIODevice::ReadOnly);
+	(url.host(), url.port(0), QIODevice::ReadOnly);
       return;
     }
 
