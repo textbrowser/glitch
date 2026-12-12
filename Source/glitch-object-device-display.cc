@@ -37,6 +37,7 @@
 #include "glitch-undo-command.h"
 #include "glitch-variety.h"
 
+const int static MAXIMUM_BUFFER_SIZE = 10485760;
 int glitch_object_device_display::MAXIMUM_READ_INTERVAL = 100000;
 int glitch_object_device_display::MINIMUM_READ_INTERVAL = 1;
 
@@ -507,6 +508,9 @@ void glitch_object_device_display::slotReadDevice(void)
 		  1048576LL));
       else
 	bytes += m_device->readAll();
+
+      if(MAXIMUM_BUFFER_SIZE < bytes.length())
+	break;
     }
   while(m_device->bytesAvailable() > 0);
 
