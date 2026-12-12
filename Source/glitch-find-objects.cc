@@ -306,7 +306,7 @@ void glitch_find_objects::slotSearch(void)
 
 void glitch_find_objects::slotSynchronize(void)
 {
-  if(!isVisible())
+  if(isVisible())
     m_synchronizeTimer.start();
 }
 
