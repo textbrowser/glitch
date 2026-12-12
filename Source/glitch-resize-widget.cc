@@ -26,7 +26,6 @@
 */
 
 #include <QPen>
-#include <QWidget>
 #include <QtDebug>
 
 #include "glitch-proxy-widget.h"
