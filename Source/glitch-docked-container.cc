@@ -75,7 +75,10 @@ void glitch_docked_container::add(glitch_floating_context_menu *widget)
 
       foreach(auto shortcut, widget->findChildren<QShortcut *> ())
 	if(shortcut)
-	  shortcut->setEnabled(false);
+	  {
+	    shortcut->setProperty("enabled", shortcut->isEnabled());
+	    shortcut->setEnabled(false);
+	  }
 
       connect(widget,
 	      &glitch_floating_context_menu::closed,
@@ -121,7 +124,7 @@ void glitch_docked_container::detach(void)
       {
 	foreach(auto shortcut, object->findChildren<QShortcut *> ())
 	  if(shortcut)
-	    shortcut->setEnabled(true);
+	    shortcut->setEnabled(shortcut->property("enabled").toBool());
 
 	object->triggerAction
 	  (glitch_object::DefaultMenuActions::FLOATING_CONTEXT_MENU);
