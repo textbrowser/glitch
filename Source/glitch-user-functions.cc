@@ -129,6 +129,10 @@ void glitch_user_functions::renameFunction(const QString &before,
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
   for(int i = 0; i < m_model->rowCount(); i++)
+    if(m_model->item(i, 0) && after.trimmed() == m_model->item(i, 0)->text())
+      goto done_label;
+
+  for(int i = 0; i < m_model->rowCount(); i++)
     if(m_model->item(i, 0) && before.trimmed() == m_model->item(i, 0)->text())
       {
 	m_model->item(i, 0)->setText(after.trimmed());
@@ -137,6 +141,8 @@ void glitch_user_functions::renameFunction(const QString &before,
 
   m_ui.functions->sortByColumn
     (0, m_ui.functions->horizontalHeader()->sortIndicatorOrder());
+
+ done_label:
   QApplication::restoreOverrideCursor();
 }
 
@@ -157,6 +163,6 @@ void glitch_user_functions::setProjectType
 
 void glitch_user_functions::slotDoubleClicked(const QModelIndex &index)
 {
-  if(m_model)
+  if(index.isValid() && m_model)
     m_model->openFunction(index);
 }
