@@ -94,7 +94,7 @@ void glitch_tab::disableSeparation(void)
 
 void glitch_tab::setPushButton(QPushButton *pushButton, const int index)
 {
-  if(index < 0 || pushButton == nullptr)
+  if(index < 0 || index >= count() || pushButton == nullptr)
     return;
 
   auto const position = m_tabBar->preferredCloseButtonPositionOpposite();
