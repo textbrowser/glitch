@@ -43,11 +43,11 @@ glitch_port_colors::glitch_port_colors(QWidget *parent):QDialog(parent)
 	  &QPushButton::clicked,
 	  this,
 	  &glitch_port_colors::slotSelectColor);
-  connect(m_ui.input_full,
+  connect(m_ui.input_disconnected,
 	  &QPushButton::clicked,
 	  this,
 	  &glitch_port_colors::slotSelectColor);
-  connect(m_ui.input_disconnected,
+  connect(m_ui.input_full,
 	  &QPushButton::clicked,
 	  this,
 	  &glitch_port_colors::slotSelectColor);
@@ -129,7 +129,6 @@ void glitch_port_colors::slotSelectColor(void)
   if(!button)
     return;
 
-  QColorDialog dialog(this);
   QString title("");
 
   if(button == m_ui.input_connected)
@@ -140,8 +139,12 @@ void glitch_port_colors::slotSelectColor(void)
     title = tr("Glitch: Select Widget Full Input Color");
   else if(button == m_ui.output_connected)
     title = tr("Glitch: Select Widget Connected Output Color");
-  else
+  else if(button == m_ui.output_disconnected)
     title = tr("Glitch: Select Widget Disconnected Output Color");
+  else
+    return;
+
+  QColorDialog dialog(this);
 
   dialog.setCurrentColor(QColor(button->text().remove('&')));
   dialog.setOption(QColorDialog::ShowAlphaChannel, true);
