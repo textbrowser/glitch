@@ -55,6 +55,8 @@ void glitch_syntax_highlighter::highlightBlock(const QString &text)
 void glitch_syntax_highlighter::setKeywordsColors
 (const QMap<QString, QColor> &map)
 {
+  m_highlightingRules.clear();
+
   HighlightingRule rule;
   QMapIterator<QString, QColor> it(map);
   QTextCharFormat format;
