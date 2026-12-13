@@ -78,12 +78,13 @@ void glitch_tools::populateMenu(QMenu *menu, QObject *parent)
     return;
 
   QStringList list;
-  auto group = new QActionGroup(parent);
+  auto group = new QActionGroup(parent ? parent : menu);
 
   connect(menu,
 	  &QMenu::aboutToShow,
 	  this,
-	  &glitch_tools::slotAboutToShowConnectionsMenu);
+	  &glitch_tools::slotAboutToShowConnectionsMenu,
+	  Qt::UniqueConnection);
   list << tr("Intelligent (Connect / Disconnect / Select)")
        << tr("Select Widgets")
        << tr("Wire (Connect)")
