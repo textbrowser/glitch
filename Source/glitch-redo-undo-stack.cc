@@ -63,33 +63,8 @@ glitch_redo_undo_stack::~glitch_redo_undo_stack()
 
 void glitch_redo_undo_stack::setUndoStack(QUndoStack *undoStack)
 {
-  if(m_undoStack)
-    {
-      disconnect(m_undoStack,
-		 SIGNAL(cleanChanged(bool)),
-		 this,
-		 SLOT(slotPopulate(void)));
-      disconnect(m_undoStack,
-		 SIGNAL(indexChanged(int)),
-		 this,
-		 SLOT(slotPopulate(void)));
-    }
-
+  m_ui.table->setStack(undoStack);
   m_undoStack = undoStack;
-
-  if(m_undoStack)
-    {
-      connect(m_undoStack,
-	      SIGNAL(cleanChanged(bool)),
-	      this,
-	      SLOT(slotPopulate(void)));
-      connect(m_undoStack,
-	      SIGNAL(indexChanged(int)),
-	      this,
-	      SLOT(slotPopulate(void)));
-    }
-
-  slotPopulate();
 }
 
 void glitch_redo_undo_stack::slotClear(void)
@@ -114,41 +89,5 @@ void glitch_redo_undo_stack::slotClear(void)
 void glitch_redo_undo_stack::slotDoubleClicked(const QModelIndex &index)
 {
   if(index.isValid() && m_undoStack)
-    m_undoStack->setIndex(-index.row() + m_ui.table->rowCount());
-}
-
-void glitch_redo_undo_stack::slotPopulate(void)
-{
-  m_ui.table->setRowCount(0);
-
-  if(!m_undoStack)
-    return;
-
-  QPixmap pixmap(16, 16);
-
-  pixmap.fill(Qt::transparent);
-
-  for(int i = m_undoStack->count() - 1; i >= 0; i--)
-    {
-      auto command = m_undoStack->command(i);
-
-      if(!command)
-	/*
-	** If this is true, our index will be incorrect!
-	*/
-
-	continue;
-
-      auto item = new QTableWidgetItem
-	(QString("%1%2").
-	 arg(command->text()).
-	 arg(i == m_undoStack->index() - 1? " (Current)" : ""));
-
-      item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
-      item->setIcon
-	(i == m_undoStack->index() - 1? QIcon(":/next.png") : QIcon(pixmap));
-      item->setSizeHint(QSize(16, 16));
-      m_ui.table->setRowCount(m_ui.table->rowCount() + 1);
-      m_ui.table->setItem(m_ui.table->rowCount() - 1, 0, item);
-    }
+    m_undoStack->setIndex(index.row());
 }

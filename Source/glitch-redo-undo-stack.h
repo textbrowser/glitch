@@ -49,7 +49,6 @@ class glitch_redo_undo_stack: public QDialog
  private slots:
   void slotClear(void);
   void slotDoubleClicked(const QModelIndex &index);
-  void slotPopulate(void);
 };
 
 #endif
