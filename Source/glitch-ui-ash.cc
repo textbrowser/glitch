@@ -26,7 +26,6 @@
 */
 
 #include "glitch-ui.h"
-#include "glitch-view.h"
 
 enum class States
 {
