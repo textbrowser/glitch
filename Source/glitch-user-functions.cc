@@ -64,7 +64,7 @@ QFrame *glitch_user_functions::frame(void) const
 bool glitch_user_functions::contains(const QString &name) const
 {
   if(m_model)
-    return !m_model->findItems(name, Qt::MatchExactly).isEmpty();
+    return !m_model->findItems(name.trimmed(), Qt::MatchExactly).isEmpty();
   else
     return false;
 }
@@ -79,7 +79,7 @@ void glitch_user_functions::addFunction(const QString &name)
   auto found = false;
 
   for(int i = 0; i < m_model->rowCount(); i++)
-    if(m_model->item(i, 0) && m_model->item(i, 0)->text() == name)
+    if(m_model->item(i, 0) && m_model->item(i, 0)->text() == name.trimmed())
       {
 	found = true;
 	break;
@@ -87,7 +87,7 @@ void glitch_user_functions::addFunction(const QString &name)
 
   if(!found)
     {
-      auto item = new QStandardItem(name);
+      auto item = new QStandardItem(name.trimmed());
 
       item->setData("glitch-user-function");
       item->setFlags
@@ -109,7 +109,7 @@ void glitch_user_functions::deleteFunction(const QString &name)
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
   for(int i = 0; i < m_model->rowCount(); i++)
-    if(m_model->item(i, 0) && m_model->item(i, 0)->text() == name)
+    if(m_model->item(i, 0) && m_model->item(i, 0)->text() == name.trimmed())
       {
 	m_model->removeRow(i);
 	break;
@@ -121,15 +121,17 @@ void glitch_user_functions::deleteFunction(const QString &name)
 void glitch_user_functions::renameFunction(const QString &before,
 					   const QString &after)
 {
-  if(!m_model)
+  if(!m_model ||
+     after.trimmed() == before.trimmed() ||
+     after.trimmed().isEmpty())
     return;
 
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
   for(int i = 0; i < m_model->rowCount(); i++)
-    if(m_model->item(i, 0) && m_model->item(i, 0)->text() == before)
+    if(m_model->item(i, 0) && before.trimmed() == m_model->item(i, 0)->text())
       {
-	m_model->item(i, 0)->setText(after);
+	m_model->item(i, 0)->setText(after.trimmed());
 	break;
       }
 
