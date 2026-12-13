@@ -33,6 +33,7 @@
 glitch_canvas_preview::glitch_canvas_preview(QWidget *parent):QWidget(parent)
 {
   m_ui.setupUi(this);
+  m_ui.view->setObjectName("canvas-preview");
   m_ui.view->setRenderHints(glitch_variety::renderHints());
 
   QTransform transform;

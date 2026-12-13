@@ -114,7 +114,8 @@ QGraphicsView *glitch_scene::primaryView(void) const
   foreach(auto view, views())
     if(qobject_cast<glitch_graphicsview *> (view) ||
        qobject_cast<glitch_object_view *> (view))
-      return view;
+      if(view->objectName() != "canvas-preview")
+	return view;
 
   return nullptr;
 }
