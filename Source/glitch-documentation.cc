@@ -25,7 +25,6 @@
 ** GLITCH, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-#include <QDesktopServices>
 #include <QFontDatabase>
 #ifdef GLITCH_PDF_SUPPORTED
 #include <QPdfDocument>
