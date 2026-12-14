@@ -65,7 +65,7 @@ glitch_structures_treewidget::~glitch_structures_treewidget()
 void glitch_structures_treewidget::addChildren
 (QTreeWidgetItem *item, Ui_glitch_structures *ui)
 {
-  if(!item || !ui || ui->tree->topLevelItemCount() > 0)
+  if(!item || !ui || !ui->tree || ui->tree->topLevelItemCount() > 0)
     return;
 
   for(int i = 0; i < item->childCount(); i++)
