@@ -134,7 +134,7 @@ void glitch_tab_tabbar::mouseMoveEvent(QMouseEvent *event)
 #endif
 
   if(!(event) ||
-     !(event->buttons() & Qt::LeftButton) ||
+     !(event->buttons() == Qt::LeftButton) ||
      !(glitch_variety::keyboardModifiers() & Qt::ControlModifier))
     {
       QTabBar::mouseMoveEvent(event);
