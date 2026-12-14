@@ -243,13 +243,12 @@ void glitch_preferences::slotSelectFont(void)
 {
   QFont font;
   QFontDialog dialog(this);
-  auto string(m_ui.display_application_font->text());
+  auto const string(m_ui.display_application_font->text().remove('&'));
 
-  if(string.isEmpty() && !font.fromString(string.remove('&')))
-    dialog.setCurrentFont(QApplication::font());
-  else
-    dialog.setCurrentFont(font);
+  if(string.isEmpty() || !font.fromString(string))
+    font = QApplication::font();
 
+  dialog.setCurrentFont(font);
 #ifdef Q_OS_ANDROID
   dialog.showMaximized();
 #endif
