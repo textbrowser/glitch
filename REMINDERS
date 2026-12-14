@@ -441,6 +441,6 @@ Remaining Items
 - Pasting a function clone in a child of another diagram must result
   in a new main-window function in the other diagram.
 - Recursive copying of nested function definitions.
-- Replace buttons() with button().
 - Resizing after a font is difficult because of redo / undo.
+- Review button() and buttons().
 - Zoom in / out limits.

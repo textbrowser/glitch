@@ -244,12 +244,14 @@ void glitch_proxy_widget::drawWireIndicator
   font.setBold(true);
   font.setPointSizeF(25.0);
   pen.setColor(QColor(Qt::white));
+  painter->save();
   painter->setFont(font);
   painter->setPen(pen);
   painter->drawText
     (path.boundingRect(),
      Qt::AlignCenter,
      QString::number(qBound(1, number, 2)));
+  painter->restore();
 }
 
 void glitch_proxy_widget::geometryChanged(const QRectF &previousRect)
@@ -513,10 +515,12 @@ void glitch_proxy_widget::paint
 		  font.setBold(true);
 		  font.setPointSizeF(size / 2.0);
 		  pen.setColor(QColor(Qt::white));
+		  painter->save();
 		  painter->fillPath(path, QColor(255, 121, 0));
 		  painter->setFont(font);
 		  painter->setPen(pen);
 		  painter->drawText(path.boundingRect(), Qt::AlignCenter, "1");
+		  painter->restore();
 		}
 	    }
 
@@ -563,10 +567,12 @@ void glitch_proxy_widget::paint
 		  font.setBold(true);
 		  font.setPointSizeF(size / 2.0);
 		  pen.setColor(QColor(Qt::white));
+		  painter->save();
 		  painter->fillPath(path, QColor(255, 121, 0));
 		  painter->setFont(font);
 		  painter->setPen(pen);
 		  painter->drawText(path.boundingRect(), Qt::AlignCenter, "1");
+		  painter->restore();
 		}
 	    }
 
