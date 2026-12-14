@@ -156,6 +156,9 @@ bool glitch_variety::sameAncestors
     }
   while(parent1);
 
+  if(!parent1)
+    return false;
+
   auto parent2 = const_cast<QObject *> (object2);
 
   do
@@ -168,6 +171,9 @@ bool glitch_variety::sameAncestors
 	break;
     }
   while(parent2);
+
+  if(!parent2)
+    return false;
 
   return parent1 == parent2;
 }
