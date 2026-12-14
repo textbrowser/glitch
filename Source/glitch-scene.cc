@@ -1065,115 +1065,129 @@ void glitch_scene::dropEvent(QGraphicsSceneDragDropEvent *event)
 {
   if(event && event->mimeData())
     {
-      auto const text(event->mimeData()->text().toLower().trimmed());
-      glitch_object *object = nullptr;
+      auto added = false;
+      auto const list
+	(event->mimeData()->text().toLower().trimmed().split('\n'));
+      auto view = primaryView();
 
-      if(allowDrag(event, text))
+      foreach(auto const &text, list)
 	{
-	  auto view = primaryView();
+	  glitch_object *object = nullptr;
 
-	  if(text.startsWith("glitch-arduino-advanced i/o-"))
-	    object = new glitch_object_advanced_io_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-analog i/o-analog"))
-	    object = new glitch_object_analog_io_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-arithmetic operators"))
-	    object = new glitch_object_arithmetic_operator_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-bits and bytes-"))
-	    object = new glitch_object_bits_and_bytes_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-bitwise operators"))
-	    object = new glitch_object_bitwise_operator_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-boolean operators"))
-	    object = new glitch_object_boolean_operator_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-catalog-method"))
-	    object = new glitch_object_library_function_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-characters"))
-	    object = new glitch_object_characters_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-compound operators"))
-	    object = new glitch_object_compound_operator_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-constant"))
-	    object = new glitch_object_constant_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-conversion"))
-	    object = new glitch_object_conversion_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-decorations-"
-				  "horizontal arrow"))
-	    object = new glitch_object_arrow(text, view);
-	  else if(text.startsWith("glitch-arduino-decorations-frame"))
-	    object = new glitch_object_frame(view);
-	  else if(text.startsWith("glitch-arduino-digital i/o-device display"))
-	    object = new glitch_object_device_display(view);
-	  else if(text.startsWith("glitch-arduino-digital i/o-"))
-	    object = new glitch_object_digital_io_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-external interrupts") ||
-		  text.startsWith("glitch-arduino-interrupts"))
-	    object = new glitch_object_interrupts_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-flow control-"))
-	    object = new glitch_object_flow_control_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-function"))
-	    object = new glitch_object_function_arduino
-	      (event->mimeData()->text().
-	       mid(static_cast<int> (qstrlen("glitch-arduino-function-"))),
-	       view);
-	  else if(text.startsWith("glitch-arduino-mathematics"))
-	    object = new glitch_object_mathematics_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-random"))
-	    object = new glitch_object_random_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-serial"))
-	    object = new glitch_object_serial_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-structures-block comment"))
-	    object = new glitch_object_block_comment_arduino(view);
-	  else if(text.startsWith("glitch-arduino-structures-function"))
+	  if(allowDrag(event, text))
 	    {
-	      if(text == "glitch-arduino-structures-function()")
-		object = new glitch_object_function_arduino(view);
-	      else
+	      if(text.startsWith("glitch-arduino-advanced i/o-"))
+		object = new glitch_object_advanced_io_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-analog i/o-analog"))
+		object = new glitch_object_analog_io_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-arithmetic operators"))
+		object = new glitch_object_arithmetic_operator_arduino
+		  (text, view);
+	      else if(text.startsWith("glitch-arduino-bits and bytes-"))
+		object = new glitch_object_bits_and_bytes_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-bitwise operators"))
+		object = new glitch_object_bitwise_operator_arduino
+		  (text, view);
+	      else if(text.startsWith("glitch-arduino-boolean operators"))
+		object = new glitch_object_boolean_operator_arduino
+		  (text, view);
+	      else if(text.startsWith("glitch-arduino-catalog-method"))
+		object = new glitch_object_library_function_arduino
+		  (text, view);
+	      else if(text.startsWith("glitch-arduino-characters"))
+		object = new glitch_object_characters_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-compound operators"))
+		object = new glitch_object_compound_operator_arduino
+		  (text, view);
+	      else if(text.startsWith("glitch-arduino-constant"))
+		object = new glitch_object_constant_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-conversion"))
+		object = new glitch_object_conversion_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-decorations-"
+				      "horizontal arrow"))
+		object = new glitch_object_arrow(text, view);
+	      else if(text.startsWith("glitch-arduino-decorations-frame"))
+		object = new glitch_object_frame(view);
+	      else if(text.startsWith("glitch-arduino-digital "
+				      "i/o-device display"))
+		object = new glitch_object_device_display(view);
+	      else if(text.startsWith("glitch-arduino-digital i/o-"))
+		object = new glitch_object_digital_io_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-external interrupts") ||
+		      text.startsWith("glitch-arduino-interrupts"))
+		object = new glitch_object_interrupts_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-flow control-"))
+		object = new glitch_object_flow_control_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-function"))
 		object = new glitch_object_function_arduino
-		  (text.
-		   mid(static_cast<int> (qstrlen("glitch-arduino-"
-						 "structures-function-"))),
+		  (event->mimeData()->text().
+		   mid(static_cast<int> (qstrlen("glitch-arduino-function-"))),
 		   view);
-	    }
-	  else if(text.startsWith("glitch-arduino-syntax"))
-	    object = new glitch_object_syntax_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-time"))
-	    object = new glitch_object_time_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-trigonometry"))
-	    object = new glitch_object_trigonometry_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-utilities"))
-	    object = new glitch_object_utilities_arduino(text, view);
-	  else if(text.startsWith("glitch-arduino-variable"))
-	    object = new glitch_object_variable_arduino(text, view);
-	}
-
-      if(object)
-	{
-	  event->accept();
-
-	  auto proxy = addObject(object);
-
-	  if(proxy)
-	    {
-	      if(m_undoStack)
+	      else if(text.startsWith("glitch-arduino-mathematics"))
+		object = new glitch_object_mathematics_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-random"))
+		object = new glitch_object_random_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-serial"))
+		object = new glitch_object_serial_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-structures-block "
+				      "comment"))
+		object = new glitch_object_block_comment_arduino(view);
+	      else if(text.startsWith("glitch-arduino-structures-function"))
 		{
-		  auto undoCommand = new glitch_undo_command
-		    (glitch_undo_command::Types::ITEM_ADDED, proxy, this);
+		  if(text == "glitch-arduino-structures-function()")
+		    object = new glitch_object_function_arduino(view);
+		  else
+		    object = new glitch_object_function_arduino
+		      (text.
+		       mid(static_cast<int> (qstrlen("glitch-arduino-"
+						     "structures-function-"))),
+		       view);
+		}
+	      else if(text.startsWith("glitch-arduino-syntax"))
+		object = new glitch_object_syntax_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-time"))
+		object = new glitch_object_time_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-trigonometry"))
+		object = new glitch_object_trigonometry_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-utilities"))
+		object = new glitch_object_utilities_arduino(text, view);
+	      else if(text.startsWith("glitch-arduino-variable"))
+		object = new glitch_object_variable_arduino(text, view);
+	    }
 
-		  undoCommand->setText
-		    (tr("item added (%1, %2)").
-		     arg(event->scenePos().x()).arg(event->scenePos().y()));
-		  m_undoStack->push(undoCommand);
+	  if(object)
+	    {
+	      event->accept();
+
+	      auto proxy = addObject(object);
+
+	      if(proxy)
+		{
+		  if(m_undoStack)
+		    {
+		      auto undoCommand = new glitch_undo_command
+			(glitch_undo_command::Types::ITEM_ADDED, proxy, this);
+
+		      undoCommand->setText
+			(tr("item added (%1, %2)").
+			 arg(event->scenePos().x()).arg(event->scenePos().y()));
+		      m_undoStack->push(undoCommand);
+		    }
+		  else
+		    addItem(proxy);
+
+		  added = true;
+		  object->resize(object->sizeHint());
+		  proxy->setPos(pointToGrid(event->scenePos()));
+		  emit changed();
 		}
 	      else
-		addItem(proxy);
-
-	      object->resize(object->sizeHint());
-	      proxy->setPos(pointToGrid(event->scenePos()));
-	      emit changed();
+		object->deleteLater();
 	    }
-	  else
-	    object->deleteLater();
-
-	  return;
 	}
+
+      if(added)
+	return;
     }
 
   QGraphicsScene::dropEvent(event);

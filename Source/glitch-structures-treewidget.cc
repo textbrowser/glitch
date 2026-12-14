@@ -176,6 +176,11 @@ void glitch_structures_treewidget::startDrag(Qt::DropActions supportedActions)
 
   auto const list(selectedItems());
 
+  if(list.isEmpty())
+    return;
+
+  QString text("");
+
   foreach(auto item, list)
     {
       if(!item)
@@ -183,17 +188,19 @@ void glitch_structures_treewidget::startDrag(Qt::DropActions supportedActions)
       else
 	QApplication::restoreOverrideCursor(); // Wayland?
 
-      auto drag = new QDrag(this);
-      auto mimeData = new QMimeData();
-
-      mimeData->setText(item->data(0, Qt::UserRole).toString());
-      drag->setHotSpot(QPoint(24, 48));
-      drag->setMimeData(mimeData);
-      drag->setPixmap
-	(item->parent() ?
-	 item->parent()->icon(0).pixmap(QSize(48, 48)) : QPixmap());
-      drag->exec(Qt::CopyAction);
+      text.append(item->data(0, Qt::UserRole).toString());
+      text.append('\n');
     }
 
+  if(text.trimmed().isEmpty())
+    return;
+
+  auto drag = new QDrag(this);
+  auto mimeData = new QMimeData();
+
+  mimeData->setText(text);
+  drag->setHotSpot(QPoint(24, 48));
+  drag->setMimeData(mimeData);
+  drag->exec(Qt::CopyAction);
   QApplication::restoreOverrideCursor();
 }
