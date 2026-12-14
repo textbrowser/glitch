@@ -351,19 +351,12 @@ void glitch_variety::showErrorDialog(const QString &text, QWidget *parent)
 
 void glitch_variety::sortCombinationBox(QComboBox *comboBox)
 {
-  if(!comboBox)
+  if(!comboBox || !comboBox->model())
     return;
 
-  QStringList list;
-  auto const text(comboBox->currentText());
+  auto const state = comboBox->signalsBlocked();
 
-  for(int i = 0; i < comboBox->count(); i++)
-    list << comboBox->itemText(i);
-
-  std::sort(list.begin(), list.end());
   comboBox->blockSignals(true);
-  comboBox->clear();
-  comboBox->addItems(list);
-  comboBox->setCurrentIndex(comboBox->findText(text));
-  comboBox->blockSignals(false);
+  comboBox->model()->sort(0, Qt::AscendingOrder);
+  comboBox->blockSignals(state);
 }
