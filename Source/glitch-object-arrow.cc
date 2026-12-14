@@ -25,11 +25,7 @@
 ** GLITCH, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-#include <QColorDialog>
-#include <QQueue>
-
 #include "glitch-object-arrow.h"
-#include "glitch-undo-command.h"
 #include "glitch-variety.h"
 
 glitch_object_arrow::glitch_object_arrow(const QString &text, QWidget *parent):
@@ -109,7 +105,6 @@ void glitch_object_arrow::paintEvent(QPaintEvent *event)
 
   QColor transparentColor;
   QPainter painter(this);
-  QQueue<qreal> widths;
   auto canvasBrush
     (m_proxy && m_proxy->scene() ?
      m_proxy->scene()->backgroundBrush() : QBrush(QColor("#55aaff")));
@@ -139,18 +134,19 @@ void glitch_object_arrow::paintEvent(QPaintEvent *event)
   painter.drawConvexPolygon(block, 4);
   painter.restore();
 
+  qreal width = 0.0;
+
   if(m_arrow == Arrows::LEFT)
-    widths.enqueue(sizeWidth);
+    width = sizeWidth;
   else if(m_arrow == Arrows::RIGHT)
-    widths.enqueue((1.0 - arrowPercentOfWidth) * sizeWidth);
+    width = (1.0 - arrowPercentOfWidth) * sizeWidth;
   else
-    widths.enqueue((1.0 - 2.0 * arrowPercentOfWidth) * sizeWidth);
+    width = (1.0 - 2.0 * arrowPercentOfWidth) * sizeWidth;
 
   {
     auto const brush
       (QBrush(m_properties.value(Properties::BACKGROUND_COLOR).
 	      value<QColor> (), fillPattern));
-    auto const width = widths.dequeue();
     QPointF const block[] =
       {
 	QPointF(xi, linePercentOfHeight * sizeHeight),
@@ -163,7 +159,6 @@ void glitch_object_arrow::paintEvent(QPaintEvent *event)
     painter.save();
     painter.drawConvexPolygon(block, 4);
     painter.restore();
-    widths.enqueue(width);
     xi += width;
   }
 
