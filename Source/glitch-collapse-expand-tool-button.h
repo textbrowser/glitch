@@ -79,8 +79,8 @@ class glitch_collapse_expand_tool_button: public QToolButton
       }
     else
       {
-	qDebug() << "glitch_collapse_expand_tool_button::"
-	            "glitch_collapse_expand_tool_button(): m_tree is zero!";
+	qDebug() << tr("glitch_collapse_expand_tool_button::"
+		       "glitch_collapse_expand_tool_button(): m_tree is zero!");
 	setVisible(false);
       }
   }

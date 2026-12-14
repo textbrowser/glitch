@@ -764,6 +764,12 @@ void glitch_proxy_widget::setPos(const QPointF &point)
 
 void glitch_proxy_widget::setWidget(QWidget *widget)
 {
+  if(QGraphicsProxyWidget::widget() == widget && widget)
+    {
+      qDebug() << tr("glitch_proxy_widget::setWidget(): widget already set.");
+      return;
+    }
+
   if(widget)
     {
 #ifdef GLITCH_MEASURE_ELAPSED_TIME
@@ -771,9 +777,7 @@ void glitch_proxy_widget::setWidget(QWidget *widget)
 
       timer.start();
 #endif
-
-      if(!QGraphicsProxyWidget::widget())
-	QGraphicsProxyWidget::setWidget(widget);
+      QGraphicsProxyWidget::setWidget(widget);
 
       if(!m_object)
 	m_object = qobject_cast<glitch_object *> (widget);
@@ -791,7 +795,13 @@ void glitch_proxy_widget::setWidget(QWidget *widget)
 #endif
     }
   else
-    QGraphicsProxyWidget::setWidget(nullptr);
+    {
+      QGraphicsProxyWidget::setWidget(nullptr);
+      delete m_resizeWidget;
+      m_object = nullptr;
+      m_resizeWidget = nullptr;
+      m_scene = nullptr;
+    }
 }
 
 void glitch_proxy_widget::showResizeHelpers(const bool state)

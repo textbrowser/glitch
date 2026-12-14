@@ -1951,7 +1951,7 @@ void glitch_scene::purgeRedoUndoProxies(void)
 	{
 	  if(it.key())
 	    {
-	      qDebug() << "Deleting magic proxy " << it.key() << ".";
+	      qDebug() << tr("Deleting magic proxy ") << it.key() << tr(".");
 	      it.key()->deleteLater();
 	    }
 
