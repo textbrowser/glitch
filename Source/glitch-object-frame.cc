@@ -103,6 +103,8 @@ void glitch_object_frame::paintEvent(QPaintEvent *event)
 
   painter.setRenderHints(glitch_variety::renderHints());
 
+  QColor const color
+    (m_properties.value(Properties::BORDER_COLOR).toString());
   QPainterPath path;
   QPen pen;
   auto const frameWidth = static_cast<qreal> (5.0);
@@ -111,8 +113,6 @@ void glitch_object_frame::paintEvent(QPaintEvent *event)
   auto const radius = static_cast<qreal>
     (m_properties.value(Properties::FRAME_OBJECT_RADIUS).toDouble());
   auto const width = static_cast<qreal> (size().width());
-  const QColor color
-    (m_properties.value(Properties::BORDER_COLOR).toString());
 
   path.addRoundedRect
     (QRectF(frameWidth1, frameWidth1, width - frameWidth, height - frameWidth),
