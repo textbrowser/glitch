@@ -8,6 +8,9 @@
 	  by ignoring visited objects.</li>
 	<li>Clear m_highlightingRules in
 	  glitch_syntax_highlighter::setKeywordsColors().</li>
+	<li>Corrected glitch_object_arrow::glitch_object_arrow(). The
+	  text parameter must be first inspected for both "left"
+	  and "right".</li>
 	<li>Create the local glitch directory before issuing
 	  QSettings::setPath().</li>
 	<li>Inspect proxy objects in glitch_object::cloneWires().</li>
