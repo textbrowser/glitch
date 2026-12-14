@@ -146,29 +146,26 @@ void glitch_object_arrow::paintEvent(QPaintEvent *event)
   else
     widths.enqueue((1.0 - 2.0 * arrowPercentOfWidth) * sizeWidth);
 
-  do
-    {
-      auto const brush
-	(QBrush(m_properties.value(Properties::BACKGROUND_COLOR).
-		value<QColor> (), fillPattern));
-      auto const width = widths.dequeue();
-      QPointF const block[] =
-	{
-	  QPointF(xi, linePercentOfHeight * sizeHeight),
-	  QPointF(width + xi, linePercentOfHeight * sizeHeight),
-	  QPointF(width + xi, (1.0 - linePercentOfHeight) * sizeHeight),
-	  QPointF(xi, (1.0 - linePercentOfHeight) * sizeHeight)
-	};
+  {
+    auto const brush
+      (QBrush(m_properties.value(Properties::BACKGROUND_COLOR).
+	      value<QColor> (), fillPattern));
+    auto const width = widths.dequeue();
+    QPointF const block[] =
+      {
+	QPointF(xi, linePercentOfHeight * sizeHeight),
+	QPointF(width + xi, linePercentOfHeight * sizeHeight),
+	QPointF(width + xi, (1.0 - linePercentOfHeight) * sizeHeight),
+	QPointF(xi, (1.0 - linePercentOfHeight) * sizeHeight)
+      };
 
-      painter.setBrush(brush);
-      painter.save();
-      painter.drawConvexPolygon(block, 4);
-      painter.restore();
-      widths.enqueue(width);
-      xi += width;
-      break;
-    }
-  while(true);
+    painter.setBrush(brush);
+    painter.save();
+    painter.drawConvexPolygon(block, 4);
+    painter.restore();
+    widths.enqueue(width);
+    xi += width;
+  }
 
   if(m_arrow == Arrows::LEFT || m_arrow == Arrows::LEFT_RIGHT)
     {
