@@ -355,8 +355,10 @@ void glitch_variety::sortCombinationBox(QComboBox *comboBox)
     return;
 
   auto const state = comboBox->signalsBlocked();
+  auto const text(comboBox->currentText());
 
   comboBox->blockSignals(true);
   comboBox->model()->sort(0, Qt::AscendingOrder);
+  comboBox->setCurrentIndex(comboBox->findText(text));
   comboBox->blockSignals(state);
 }
