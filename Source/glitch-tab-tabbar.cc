@@ -163,10 +163,17 @@ void glitch_tab_tabbar::mouseMoveEvent(QMouseEvent *event)
       return;
     }
 
+  auto widget = qobject_cast<QTabWidget *> (parentWidget())->widget
+    (currentIndex());
+
+  if(!widget)
+    {
+      QTabBar::mouseMoveEvent(event);
+      return;
+    }
+
   QPixmap pixmap(1, 1);
-  auto const index = currentIndex();
   auto drag = new QDrag(this);
-  auto widget = qobject_cast<QTabWidget *> (parentWidget())->widget(index);
 
   pixmap.fill();
   drag->setDragCursor(pixmap, Qt::IgnoreAction);
