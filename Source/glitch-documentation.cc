@@ -48,7 +48,6 @@ glitch_documentation::glitch_documentation(QWidget *parent):
 glitch_documentation::glitch_documentation
 (const QString &fileName, QWidget *parent):QMainWindow(parent)
 {
-  m_openExternalLinks = false;
 #ifdef GLITCH_PDF_SUPPORTED
   if(fileName.toLower().trimmed().endsWith(".pdf"))
     {
@@ -148,11 +147,6 @@ glitch_documentation::~glitch_documentation()
 {
 }
 
-void glitch_documentation::setAllowOpeningOfExternalLinks(const bool state)
-{
-  m_openExternalLinks = state;
-}
-
 void glitch_documentation::setHtml(const QString &html)
 {
   m_ui.text->setHtml(html);
@@ -202,8 +196,6 @@ void glitch_documentation::slotAnchorClicked(const QUrl &url)
 {
   if(url.scheme().toLower().trimmed() == "qrc")
     m_ui.text->setSource(url);
-  else if(m_openExternalLinks)
-    QDesktopServices::openUrl(url);
 }
 
 void glitch_documentation::slotFind(void)

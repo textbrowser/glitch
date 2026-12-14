@@ -50,7 +50,6 @@ class glitch_documentation: public QMainWindow
     return m_ui.text->document();
   }
 
-  void setAllowOpeningOfExternalLinks(const bool state);
   void setHtml(const QString &html);
   void setPlainText(const QString &text);
 
@@ -64,7 +63,6 @@ class glitch_documentation: public QMainWindow
   QPdfView *m_pdfView;
 #endif
   Ui_glitch_documentation m_ui;
-  bool m_openExternalLinks;
   void connectSignals(void);
 
  private slots:
