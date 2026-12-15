@@ -33,7 +33,7 @@ glitch_object_arrow::glitch_object_arrow(const QString &text, QWidget *parent):
 {
   if(text.contains("left") && text.contains("right"))
     m_arrow = Arrows::LEFT_RIGHT;
-  else if(text.contains("left"))  
+  else if(text.contains("left"))
     m_arrow = Arrows::LEFT;
   else if(text.contains("right"))
     m_arrow = Arrows::RIGHT;
