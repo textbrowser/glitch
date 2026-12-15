@@ -93,6 +93,8 @@ glitch_scene::glitch_scene
 {
   m_dotsGridsColor = QColor(Qt::white);
   m_gridSize = 100.0;
+  m_lastHoverScenePos = glitch_variety::NULL_POINTF;
+  m_lastScenePos = glitch_variety::NULL_POINTF;
   m_loadingFromFile = false;
   m_mainScene = false;
   m_projectType = projectType;
