@@ -35,8 +35,8 @@
 #include "glitch-variety.h"
 #include "glitch-wire.h"
 
-static int s_alpha = 175;
-static qreal s_penWidth = 2.5;
+const int static s_alpha = 175;
+const qreal static s_penWidth = 2.5;
 
 glitch_wire::glitch_wire(QGraphicsItem *parent, const bool visible):
   QGraphicsObject(parent)
