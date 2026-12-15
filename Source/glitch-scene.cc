@@ -1582,14 +1582,38 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 	      else if(m_toolsOperation ==
 		      glitch_tools::Operations::WIRE_CONNECT)
 		{
-		  wireConnectObjects(proxy);
-		  goto done_label;
+		  if(proxy->hoveredSection() ==
+		     glitch_proxy_widget::Sections::XYZ)
+		    {
+		      // Select Mode
+
+		      m_lastScenePos = glitch_variety::NULL_POINTF;
+		      m_movedPoints.clear();
+		      prepareBackgroundForMove(false);
+		    }
+		  else
+		    {
+		      wireConnectObjects(proxy);
+		      goto done_label;
+		    }
 		}
 	      else if(m_toolsOperation ==
 		      glitch_tools::Operations::WIRE_DISCONNECT)
 		{
-		  wireDisconnectObjects(event->scenePos(), proxy);
-		  goto done_label;
+		  if(proxy->hoveredSection() ==
+		     glitch_proxy_widget::Sections::XYZ)
+		    {
+		      // Select Mode
+
+		      m_lastScenePos = glitch_variety::NULL_POINTF;
+		      m_movedPoints.clear();
+		      prepareBackgroundForMove(false);
+		    }
+		  else
+		    {
+		      wireDisconnectObjects(event->scenePos(), proxy);
+		      goto done_label;
+		    }
 		}
 
 	      auto object = proxy->widget();

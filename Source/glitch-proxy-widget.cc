@@ -656,63 +656,45 @@ void glitch_proxy_widget::prepareHoverSection(const QPointF &point)
   if(m_scene &&
      m_scene->toolsOperation() != glitch_tools::Operations::SELECT)
     {
-      if(m_scene->toolsOperation() == glitch_tools::Operations::INTELLIGENT)
+      /*
+      ** Determine if we're close to an input or an output port.
+      */
+
+      auto distance = qSqrt
+	(qPow(point.x() - pos().x(), 2.0) +
+	 qPow(point.y() - pos().y() - size().height() / 2.0, 2.0));
+
+      if(distance <= s_intelligentDistance)
 	{
-	  /*
-	  ** Determine if we're close to an input or an output port.
-	  */
-
-	  auto distance = qSqrt
-	    (qPow(point.x() - pos().x(), 2.0) +
-	     qPow(point.y() - pos().y() - size().height() / 2.0, 2.0));
-
-	  if(distance <= s_intelligentDistance)
-	    {
-	      if(m_object && m_object->hasInput())
-		m_hoveredSection = Sections::LEFT;
-	      else
-		goto done_label;
-
-	      m_hoverTimer.start();
-	      update();
-	      return;
-	    }
-
-	  distance = qSqrt
-	    (qPow(point.x() - pos().x() - size().width(), 2.0) +
-	     qPow(point.y() - pos().y() - size().height() / 2.0, 2.0));
-
-	  if(distance <= s_intelligentDistance)
-	    {
-	      if(m_object && m_object->hasOutput())
-		m_hoveredSection = Sections::RIGHT;
-	      else
-		goto done_label;
-
-	      m_hoverTimer.start();
-	      update();
-	      return;
-	    }
-
-	done_label:
-	  m_hoverTimer.stop();
-	  m_hoveredSection = Sections::XYZ;
-	}
-      else
-	{
-	  auto const distance1 = qSqrt(qPow(point.x() - pos().x(), 2.0) +
-				       qPow(point.y() - pos().y(), 2.0));
-	  auto const distance2 = qSqrt
-	    (qPow(point.x() - pos().x() - size().width(), 2.0) +
-	     qPow(point.y() - pos().y() - size().height(), 2.0));
-
-	  if(distance1 < distance2)
+	  if(m_object && m_object->hasInput())
 	    m_hoveredSection = Sections::LEFT;
 	  else
-	    m_hoveredSection = Sections::RIGHT;
+	    goto done_label;
 
 	  m_hoverTimer.start();
+	  update();
+	  return;
 	}
+
+      distance = qSqrt
+	(qPow(point.x() - pos().x() - size().width(), 2.0) +
+	 qPow(point.y() - pos().y() - size().height() / 2.0, 2.0));
+
+      if(distance <= s_intelligentDistance)
+	{
+	  if(m_object && m_object->hasOutput())
+	    m_hoveredSection = Sections::RIGHT;
+	  else
+	    goto done_label;
+
+	  m_hoverTimer.start();
+	  update();
+	  return;
+	}
+
+    done_label:
+      m_hoverTimer.stop();
+      m_hoveredSection = Sections::XYZ;
     }
   else
     {
