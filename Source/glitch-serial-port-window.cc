@@ -263,6 +263,7 @@ void glitch_serial_port_window::slotConnect(void)
   m_ui.disconnect->setEnabled(true);
   m_ui.send->setEnabled(true);
   m_ui.serial_port->setText(serialPort->portName());
+  ok ? (void) 0 : QTimer::singleShot(250, this, SLOT(slotDisconnect(void)));
   serialPort->clear();
   QApplication::restoreOverrideCursor();
 #endif
@@ -349,10 +350,15 @@ void glitch_serial_port_window::slotReadyRead(void)
       QByteArray bytes;
 
       while(serialPort->bytesAvailable() > 0)
-	if(serialPort->canReadLine())
-	  bytes.append(serialPort->readLine());
-	else
-	  bytes.append(serialPort->readAll());
+	{
+	  if(serialPort->canReadLine())
+	    bytes.append(serialPort->readLine());
+	  else
+	    bytes.append(serialPort->readAll());
+
+	  if(bytes.size() > 10 * 1024 * 1024)
+	    break;
+	}
 
       m_ui.communications->setSortingEnabled(false);
 
