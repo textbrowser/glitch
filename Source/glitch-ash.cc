@@ -93,25 +93,22 @@ void glitch_ash_textedit::displayPrompt(void)
 
 void glitch_ash_textedit::handleDownKey(void)
 {
-  if(!m_history.isEmpty())
+  if(m_history.isEmpty() || m_history.size() <= m_historyIndex)
+    return;
+
+  auto const command(currentCommand());
+
+  do
     {
-      auto const command(currentCommand());
-
-      do
-	{
-	  if(++m_historyIndex >= m_history.size())
-	    {
-	      m_historyIndex = m_history.size() - 1;
-	      break;
-	    }
-	}
-      while(command == m_history.value(m_historyIndex));
-
-      if(m_history.size() < m_historyIndex)
-	replaceCurrentCommand("");
-      else
-	replaceCurrentCommand(m_history.value(m_historyIndex));
+      m_historyIndex += 1;
     }
+  while(command == m_history.value(m_historyIndex) &&
+	m_history.size() > m_historyIndex);
+
+  if(m_history.size() <= m_historyIndex)
+    replaceCurrentCommand("");
+  else
+    replaceCurrentCommand(m_history.value(m_historyIndex));
 }
 
 void glitch_ash_textedit::handleHomeKey(void)
@@ -339,7 +336,7 @@ void glitch_ash_textedit::printHistory(void)
   if(m_history.isEmpty())
     {
       m_history << tr("history ");
-      m_historyIndex = 1;
+      m_historyIndex = m_history.size();
     }
 
   for(int i = 0; i < m_history.size(); i++)
