@@ -158,14 +158,14 @@ void glitch_floating_context_menu::addActions(const QList<QAction *> &actions)
 	  checkBox->setIcon(it.value()->icon());
 	  checkBox->setText(it.value()->text());
 	  checkBox->setToolTip(it.value()->toolTip());
-	  connect(it.value(),
-		  SIGNAL(toggled(bool)),
-		  checkBox,
-		  SLOT(setChecked(bool)));
 	  connect(checkBox,
 		  SIGNAL(clicked(bool)),
 		  it.value(),
 		  SIGNAL(triggered(void)));
+	  connect(it.value(),
+		  SIGNAL(toggled(bool)),
+		  checkBox,
+		  SLOT(setChecked(bool)));
 	  m_ui.property_frame->layout()->addWidget(checkBox);
 	}
       else if(it.value()->isSeparator())
