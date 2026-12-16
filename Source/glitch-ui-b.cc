@@ -456,9 +456,16 @@ void glitch_ui::slotSaveAsPNG(void)
 
       auto const image(m_currentView->snap());
       auto fileName(dialog.selectedFiles().value(0));
+      auto name(m_currentView->name().trimmed());
 
+      name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
+
+      while(name.contains("__"))
+	name.replace("__", "_");
+
+      name = name.isEmpty() ? "untitled" : name;
       fileName.append(QDir::separator());
-      fileName.append(m_currentView->name().replace(' ', '_'));
+      fileName.append(name);
       fileName.append(".png");
       image.save(fileName, "PNG", 100);
 
@@ -474,7 +481,7 @@ void glitch_ui::slotSaveAsPNG(void)
 		auto fileName(dialog.selectedFiles().value(0));
 
 		fileName.append(QDir::separator());
-		fileName.append(m_currentView->name().replace(' ', '_'));
+		fileName.append(name);
 		fileName.append("_");
 		fileName.append(object->objectType());
 		fileName.append("_");
