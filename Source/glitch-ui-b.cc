@@ -147,13 +147,13 @@ void glitch_ui::copyExamplesForAndroid(void)
 			  QDir::separator() +
 			  string))
       {
-	QFile file(dir.absolutePath() + QDir::separator() + str);
+	QFile file(dir.absolutePath() + QDir::separator() + string);
 
 	Q_UNUSED(file.copy(glitch_variety::homePath() +
 			   QDir::separator() +
 			   "Examples" +
 			   QDir::separator() +
-			   str));
+			   string));
       }
 
   QApplication::restoreOverrideCursor();
