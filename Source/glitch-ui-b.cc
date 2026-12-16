@@ -109,11 +109,11 @@ QList<glitch_object *> glitch_ui::copySelected
 	    clone->setProperty("clone-id", object->id());
 	}
 
-      if(deselectOriginal)
-	proxy->setSelected(false);
-
       if(!clone)
 	continue;
+
+      if(deselectOriginal)
+	proxy->setSelected(false);
 
       objects << clone;
 
