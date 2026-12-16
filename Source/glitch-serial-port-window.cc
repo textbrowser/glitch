@@ -37,6 +37,8 @@
 #include "glitch-serial-port-window.h"
 #include "glitch-variety.h"
 
+const int static MAXIMUM_READ_BUFFER_SIZE = 10 * 1024 * 1024;
+
 glitch_serial_port_window::glitch_serial_port_window(QWidget *parent):
   QDialog(parent)
 {
@@ -356,7 +358,7 @@ void glitch_serial_port_window::slotReadyRead(void)
 	  else
 	    bytes.append(serialPort->readAll());
 
-	  if(bytes.size() > 10 * 1024 * 1024)
+	  if(MAXIMUM_READ_BUFFER_SIZE < bytes.size())
 	    break;
 	}
 
