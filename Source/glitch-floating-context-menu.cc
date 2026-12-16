@@ -329,7 +329,7 @@ void glitch_floating_context_menu::setPushButtonColors(void)
 
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
-  foreach(auto pushButton, findChildren<QPushButton *> ())
+  foreach(auto pushButton, m_ui.property_frame->findChildren<QPushButton *> ())
     if(pushButton && pushButton->isEnabled())
       {
 	QColor color;
@@ -384,7 +384,8 @@ void glitch_floating_context_menu::slotActionChanged(void)
   if(!action)
     return;
 
-  auto widget = findChild<QWidget *> (action->text().remove('&'));
+  auto widget = m_ui.property_frame->findChild<QWidget *>
+    (action->text().remove('&'));
 
   if(!widget)
     return;
