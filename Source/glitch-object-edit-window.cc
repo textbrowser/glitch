@@ -1013,9 +1013,12 @@ void glitch_object_edit_window::slotPreferencesAccepted(void)
     }
   else
     {
-      foreach(auto object, m_editView->scene()->objects())
-	if(object)
-	  object->updateFont();
+      if(m_editView && m_editView->scene())
+	{
+	  foreach(auto object, m_editView->scene()->objects())
+	    if(object)
+	      object->updateFont();
+	}
 
       m_dockedWidgetPropertyEditors->detach();
     }
