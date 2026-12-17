@@ -622,7 +622,7 @@ void glitch_separated_diagram_window::slotAboutToShowTabsMenu(void)
   if(!group)
     group = new QActionGroup(m_ui.menu_Tabs);
 
-  auto const list(m_view->tabText(index));
+  auto const list(m_view->tabText(index)); // The variable index is set here.
 
   for(int i = 0; i < list.size(); i++)
     {
@@ -817,6 +817,7 @@ void glitch_separated_diagram_window::slotRedo(void)
     {
       m_view->redo();
       prepareRedoUndoActions();
+      slotPageChanged();
     }
 }
 
