@@ -632,7 +632,8 @@ void glitch_object_edit_window::setCentralWidget(QWidget *widget)
   if(!widget || m_centralWidget)
     {
       if(m_centralWidget)
-	qDebug() << tr("Error! A central widget is already assigned!");
+	qDebug() << tr("glitch_object_edit_window::setCentralWidget(): "
+		       "a central widget is already assigned!");
 
       return;
     }
