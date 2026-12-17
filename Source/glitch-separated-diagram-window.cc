@@ -1021,14 +1021,18 @@ void glitch_separated_diagram_window::slotViewTabBar(void)
 
 void glitch_separated_diagram_window::slotViewToolBars(void)
 {
-  m_ui.edit_toolbar->setVisible(m_ui.action_View_Tool_Bars->isChecked());
-  m_ui.file_toolbar->setVisible(m_ui.action_View_Tool_Bars->isChecked());
+  m_ui.edit_toolbar->setVisible
+    (m_ui.action_View_Tool_Bars->isChecked() && m_view);
+  m_ui.file_toolbar->setVisible
+    (m_ui.action_View_Tool_Bars->isChecked() && m_view);
   m_ui.miscellaneous_toolbar->setVisible
     (m_ui.action_View_Tool_Bars->isChecked() && m_view);
-  m_ui.project_toolbar->setVisible(m_ui.action_View_Tool_Bars->isChecked());
+  m_ui.project_toolbar->setVisible
+    (m_ui.action_View_Tool_Bars->isChecked() && m_view);
   m_ui.tools_toolbar->setVisible
     (m_ui.action_View_Tool_Bars->isChecked() && m_view);
-  m_ui.zoom_toolbar->setVisible(m_ui.action_View_Tool_Bars->isChecked());
+  m_ui.zoom_toolbar->setVisible
+    (m_ui.action_View_Tool_Bars->isChecked() && m_view);
   m_view ? m_view->setViewToolBars(m_ui.action_View_Tool_Bars->isChecked()) :
     (void) 0;
 }
