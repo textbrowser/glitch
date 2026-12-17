@@ -177,7 +177,8 @@ glitch_separated_diagram_window(QWidget *parent):QMainWindow(parent)
 	  &QMenu::aboutToShow,
 	  this,
 	  &glitch_separated_diagram_window::slotAboutToShowTabsMenu);
-  menuBar()->setContextMenuPolicy(Qt::PreventContextMenu);
+  menuBar() ? menuBar()->setContextMenuPolicy(Qt::PreventContextMenu) :
+    (void) 0;
   prepareIcons();
   slotPreferencesAccepted();
   statusBar() ?
@@ -855,7 +856,8 @@ void glitch_separated_diagram_window::slotResizeToContents(void)
   if(statusBar() && statusBar()->isVisible())
     size.setHeight(size.height() + statusBar()->size().height());
 
-  size.setHeight(menuBar()->size().height() + size.height());
+  size.setHeight
+    ((menuBar() ? menuBar()->size().height() : 0) + size.height());
   resize(QSize(25.0, 25.0) + size.toSize());
 }
 
