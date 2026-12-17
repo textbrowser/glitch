@@ -488,56 +488,17 @@ void glitch_separated_diagram_window::prepareToolBar(void)
 
 void glitch_separated_diagram_window::setCentralWidget(QWidget *widget)
 {
-  if(centralWidget())
-    centralWidget()->deleteLater();
-
-  if(m_view)
+  if(centralWidget() || m_view)
     {
-      disconnect(m_view,
-		 &glitch_view::changed,
-		 this,
-		 &glitch_separated_diagram_window::slotPageChanged);
-      disconnect(m_view,
-		 &glitch_view::closeSignal,
-		 this,
-		 &glitch_separated_diagram_window::close);
-      disconnect(m_view,
-		 &glitch_view::ideProcessFinished,
-		 this,
-		 &glitch_separated_diagram_window::slotIDEProcessFinished);
-      disconnect(m_view,
-		 &glitch_view::ideProcessStarted,
-		 this,
-		 &glitch_separated_diagram_window::slotIDEProcessStarted);
-      disconnect(m_view,
-		 &glitch_view::propertySet,
-		 this,
-		 &glitch_separated_diagram_window::slotPropertySet);
-      disconnect(m_view,
-		 &glitch_view::resizeToContents,
-		 this,
-		 &glitch_separated_diagram_window::slotResizeToContents);
-      disconnect(m_view,
-		 &glitch_view::saved,
-		 this,
-		 &glitch_separated_diagram_window::slotPageSaved);
-      disconnect(m_view,
-		 &glitch_view::selectionChanged,
-		 this,
-		 &glitch_separated_diagram_window::slotSelectionChanged);
-      disconnect(m_view,
-		 SIGNAL(toolsOperationChanged(const glitch_tools::Operations)),
-		 this,
-		 SLOT
-		 (slotToolsOperationChanged(const glitch_tools::Operations)));
-      disconnect(m_view,
-		 &glitch_view::zoomReset,
-		 this,
-		 &glitch_separated_diagram_window::slotZoom);
-      disconnect(this,
-		 &glitch_separated_diagram_window::unite,
-		 m_view,
-		 &glitch_view::slotUnite);
+      if(centralWidget() == m_view && m_view)
+	{
+	  qDebug() <<
+	    tr("glitch_separated_diagram_window::setCentralWidget(): "
+	       "a central widget is already set.");
+	  return;
+	}
+      else if(centralWidget())
+	centralWidget()->deleteLater();
     }
 
   m_ideProcessIndicator->setVisible(false);
@@ -847,7 +808,7 @@ void glitch_separated_diagram_window::slotResizeToContents(void)
 	 rect.x());
     }
 
-  if(m_view->viewTabBar())
+  if(m_view->tabBar() && m_view->viewTabBar())
     size.setHeight(m_view->tabBar()->size().height() + size.height());
 
   if(m_view->viewToolBars())

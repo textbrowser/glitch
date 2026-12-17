@@ -444,4 +444,5 @@ Remaining Items
 - Recursive copying of nested function definitions.
 - Resizing after a font is difficult because of redo / undo.
 - Review event button() and buttons().
+- Translate qDebug().
 - Zoom in / out limits.
