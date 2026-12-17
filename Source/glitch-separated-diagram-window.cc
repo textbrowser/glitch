@@ -822,7 +822,7 @@ void glitch_separated_diagram_window::slotRedo(void)
 
 void glitch_separated_diagram_window::slotResizeToContents(void)
 {
-  if(!m_view)
+  if(!m_view || !m_view->view() || !m_view->view()->scene())
     return;
 
   QSizeF size;
