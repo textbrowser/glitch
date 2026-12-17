@@ -268,7 +268,7 @@ glitch_object_edit_window::glitch_object_edit_window
 
 glitch_object_edit_window::~glitch_object_edit_window()
 {
-  if(m_editView)
+  if(m_editView && m_editView->scene())
     disconnect(m_editView->scene(), nullptr, this, nullptr);
 
   if(m_undoStack)
@@ -643,20 +643,11 @@ void glitch_object_edit_window::setCentralWidget(QWidget *widget)
 
 void glitch_object_edit_window::setEditView(glitch_object_view *view)
 {
-  if(m_editView && m_editView->scene())
+  if(m_editView)
     {
-      disconnect(m_editView->scene(),
-		 &glitch_scene::changed,
-		 this,
-		 &glitch_object_edit_window::slotAboutToShowEditMenu);
-      disconnect(m_editView->scene(),
-		 &glitch_scene::mousePressed,
-		 this,
-		 &glitch_object_edit_window::slotAboutToShowEditMenu);
-      disconnect(m_editView->scene(),
-		 &glitch_scene::selectionChanged,
-		 this,
-		 &glitch_object_edit_window::slotAboutToShowEditMenu);
+      qDebug() << tr("glitch_object_edit_window::setEditView(): m_editView "
+		     "is already set.");
+      return;
     }
 
   m_editView = view;
