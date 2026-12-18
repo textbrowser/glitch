@@ -602,7 +602,7 @@ bool glitch_view::open(const QString &fileName, QString &error)
 {
   QFileInfo const fileInfo(fileName);
 
-  if(!fileInfo.isReadable() && !fileInfo.isWritable())
+  if(!fileInfo.isReadable() || !fileInfo.isWritable())
     {
       error = tr("The file must be both readable and writable.");
       return false;
