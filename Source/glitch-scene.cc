@@ -1732,6 +1732,13 @@ void glitch_scene::mousePressEvent(QGraphicsSceneMouseEvent *event)
 void glitch_scene::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 {
   m_lastScenePos = glitch_variety::NULL_POINTF;
+
+  if(!event)
+    {
+      QGraphicsScene::mouseReleaseEvent(event);
+      return;
+    }
+
   setProperty("drag-and-copy", false);
 
   if(glitch_variety::keyboardModifiers() & Qt::ControlModifier)
