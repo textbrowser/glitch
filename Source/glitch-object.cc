@@ -88,7 +88,12 @@ qreal static s_windowOpacity = 0.85;
 
 bool inline static order_less_than(glitch_object *o1, glitch_object *o2)
 {
-  if(!o1 || !o1->proxy() || !o1->scene() || !o2 || !o2->proxy() || !o2->scene())
+  if(!o1 ||
+     !o1->proxy() ||
+     !o1->scene() ||
+     !o2 ||
+     !o2->proxy() ||
+     !o2->scene())
     return false;
   else
     return o1->scene()->objectOrder(o1->proxy()) <
