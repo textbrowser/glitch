@@ -402,9 +402,14 @@ QString glitch_canvas_settings::name(void) const
 
 QString glitch_canvas_settings::outputFile(void) const
 {
-  auto const name(this->name());
   auto const path
     (QSettings().value("preferences/output_directory").toString().trimmed());
+  auto name(this->name().trimmed());
+
+  name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
+
+  while(name.contains("__"))
+    name.replace("__", "_");
 
   QDir().mkpath(path + QDir::separator() + name);
   return QFileInfo
