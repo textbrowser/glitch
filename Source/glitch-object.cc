@@ -283,9 +283,10 @@ QMainWindow *glitch_object::parentMainWindow(void) const
 
       do
 	{
-	  if(m_editWindow != qobject_cast<QMainWindow *> (p) &&
-	     qobject_cast<QMainWindow *> (p))
-	    return qobject_cast<QMainWindow *> (p);
+	  auto window = qobject_cast<QMainWindow *> (p);
+
+	  if(m_editWindow != window && window)
+	    return window;
 	  else if(p)
 	    p = p->parentWidget();
 	  else
