@@ -32,7 +32,6 @@
 #include <QHash>
 #include <QMultiMap>
 #include <QPointer>
-#include <QSet>
 #include <QtGlobal>
 
 #include "glitch-canvas-settings.h"
@@ -54,6 +53,7 @@ class glitch_scene: public QGraphicsScene
  public:
   glitch_scene(const glitch_common::ProjectTypes projectType, QObject *parent);
   ~glitch_scene();
+  QList<QPointer<glitch_wire> > wires(void) const;
   QList<glitch_object *> allObjects(void) const;
   QList<glitch_object *> objects(void) const;
   QList<glitch_object *> orderedObjects(void) const;
@@ -71,7 +71,6 @@ class glitch_scene: public QGraphicsScene
   QPointF pointToGrid(const QPointF &point) const;
   QPointer<QUndoStack> undoStack(void) const;
   QPointer<glitch_canvas_settings> canvasSettings(void) const;
-  QSet<glitch_wire *> wires(void) const;
   bool areObjectsWireCompatible(glitch_object *object) const;
   bool areObjectsWired(glitch_object *object1, glitch_object *object2) const;
   bool gridShown(void) const;
@@ -127,7 +126,7 @@ class glitch_scene: public QGraphicsScene
   bool m_showCanvasGrids;
   glitch_common::ProjectTypes m_projectType;
   glitch_tools::Operations m_toolsOperation;
-  mutable QSet<glitch_wire *> m_wires;
+  mutable QList<QPointer<glitch_wire> > m_wires;
   qreal m_gridSize;
   QGraphicsView *primaryView(void) const;
   bool allowDrag(QGraphicsSceneDragDropEvent *event, const QString &t) const;

@@ -122,6 +122,11 @@ QGraphicsView *glitch_scene::primaryView(void) const
   return nullptr;
 }
 
+QList<QPointer<glitch_wire> > glitch_scene::wires(void) const
+{
+  return m_wires;
+}
+
 QList<glitch_object *> glitch_scene::allObjects(void) const
 {
   QList<glitch_object *> widgets;
@@ -296,11 +301,6 @@ QPointer<glitch_canvas_settings> glitch_scene::canvasSettings(void) const
   return m_canvasSettings;
 }
 
-QSet<glitch_wire *> glitch_scene::wires(void) const
-{
-  return m_wires;
-}
-
 bool glitch_scene::allowDrag
 (QGraphicsSceneDragDropEvent *event, const QString &t) const
 {
@@ -439,7 +439,7 @@ bool glitch_scene::areObjectsWired
   if(!object1 || !object2)
     return false;
 
-  QMutableSetIterator<glitch_wire *> it(m_wires);
+  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
 
   while(it.hasNext())
     {
@@ -1067,9 +1067,10 @@ void glitch_scene::dropEvent(QGraphicsSceneDragDropEvent *event)
 {
   if(event && event->mimeData())
     {
-      auto added = false;
+      auto began = false;
       auto const list
 	(event->mimeData()->text().toLower().trimmed().split('\n'));
+      auto ok = false;
       auto view = primaryView();
 
       foreach(auto const &text, list)
@@ -1167,19 +1168,22 @@ void glitch_scene::dropEvent(QGraphicsSceneDragDropEvent *event)
 		{
 		  if(m_undoStack)
 		    {
+		      if(!began)
+			{
+			  began = true;
+			  m_undoStack->beginMacro(tr("item(s) added"));
+			}
+
 		      auto undoCommand = new glitch_undo_command
 			(glitch_undo_command::Types::ITEM_ADDED, proxy, this);
 
-		      undoCommand->setText
-			(tr("item added (%1, %2)").
-			 arg(event->scenePos().x()).arg(event->scenePos().y()));
 		      m_undoStack->push(undoCommand);
 		    }
 		  else
 		    addItem(proxy);
 
-		  added = true;
 		  object->resize(object->sizeHint());
+		  ok = true;
 		  proxy->setPos(pointToGrid(event->scenePos()));
 		  emit changed();
 		}
@@ -1188,7 +1192,10 @@ void glitch_scene::dropEvent(QGraphicsSceneDragDropEvent *event)
 	    }
 	}
 
-      if(added)
+      if(began)
+	m_undoStack->endMacro();
+
+      if(ok)
 	return;
     }
 
@@ -1822,6 +1829,10 @@ void glitch_scene::paste
   if(!view)
     return;
 
+  if(objects.size() != points.size())
+    qDebug() << tr("glitch_scene::paste(): objects.size() does not match "
+		   "points.size().");
+
   QPoint first;
   auto began = false;
   auto f = false; // First?
@@ -2053,14 +2064,14 @@ void glitch_scene::removeItem(QGraphicsItem *item)
 
   if(wire)
     {
-      m_wires.remove(wire);
+      m_wires.removeAll(wire);
       wire->setVisible(false);
     }
 }
 
 void glitch_scene::saveWires(const QSqlDatabase &db, QString &error)
 {
-  QMutableSetIterator<glitch_wire *> it(m_wires);
+  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
   QSqlQuery query(db);
 
   while(it.hasNext())
@@ -2166,7 +2177,7 @@ void glitch_scene::slotCanvasSettingsChanged(const bool state)
 
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
-  QMutableSetIterator<glitch_wire *> it(m_wires);
+  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
 
   while(it.hasNext())
     {
@@ -2541,7 +2552,7 @@ void glitch_scene::wireDisconnectObjects
   auto began = false;
   auto state = false;
 
-  QMutableSetIterator<glitch_wire *> it(m_wires);
+  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
 
   while(it.hasNext())
     {
@@ -2605,7 +2616,7 @@ void glitch_scene::wireDisconnectObjects(glitch_proxy_widget *proxy)
   auto began = false;
   auto state = false;
 
-  QMutableSetIterator<glitch_wire *> it(m_wires);
+  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
 
   while(it.hasNext())
     {

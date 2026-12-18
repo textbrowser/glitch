@@ -355,7 +355,7 @@ QStringList glitch_object::inputs(void) const
   */
 
   QList<glitch_object *> objects;
-  QSetIterator<glitch_wire *> it(scene->wires());
+  QListIterator<QPointer<glitch_wire> > it(scene->wires());
 
   while(it.hasNext())
     {
@@ -415,7 +415,7 @@ QStringList glitch_object::outputs(void) const
   */
 
   QList<glitch_object *> objects;
-  QSetIterator<glitch_wire *> it(scene->wires());
+  QListIterator<QPointer<glitch_wire> > it(scene->wires());
 
   while(it.hasNext())
     {
