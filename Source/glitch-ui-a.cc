@@ -2177,23 +2177,19 @@ void glitch_ui::slotOpenDiagram(void)
     {
       QString errors("");
       auto const list(dialog.selectedFiles());
-      auto ok = true;
 
       for(int i = 0; i < list.size(); i++)
 	{
 	  QString error("");
 	  auto const fileName(list.at(i));
 
-	  if(openDiagram(fileName, error))
-	    ok = true;
-	  else
+	  if(!openDiagram(fileName, error))
 	    errors.append
 	      (tr("An error occurred while processing "
 		  "the file %1. (%2)\n\n").arg(fileName.trimmed()).arg(error));
 	}
 
-      if(ok)
-	prepareActionWidgets();
+      prepareActionWidgets();
 
       if(!errors.isEmpty())
 	{
