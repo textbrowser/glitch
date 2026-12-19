@@ -391,8 +391,12 @@ QString glitch_canvas_settings::keywordColorsFromTableAsString(void) const
 
 QString glitch_canvas_settings::name(void) const
 {
-  auto const name
-    (m_settings.value(Settings::CANVAS_NAME).toString().trimmed());
+  auto name(m_settings.value(Settings::CANVAS_NAME).toString().trimmed());
+
+  name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
+
+  while(name.contains("__"))
+    name.replace("__", "_");
 
   if(name.isEmpty())
     return "Arduino-Diagram";
@@ -404,20 +408,14 @@ QString glitch_canvas_settings::outputFile(void) const
 {
   auto const path
     (QSettings().value("preferences/output_directory").toString().trimmed());
-  auto name(this->name().trimmed());
 
-  name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
-
-  while(name.contains("__"))
-    name.replace("__", "_");
-
-  QDir().mkpath(path + QDir::separator() + name);
+  QDir().mkpath(path + QDir::separator() + name());
   return QFileInfo
     (path +
      QDir::separator() +
-     name +
+     name() +
      QDir::separator() +
-     name +
+     name() +
      m_outputFileExtension).absoluteFilePath();
 }
 

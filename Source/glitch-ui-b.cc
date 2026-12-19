@@ -455,15 +455,9 @@ void glitch_ui::slotSaveAsPNG(void)
       QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
       auto const image(m_currentView->snap());
+      auto const name(m_currentView->name().trimmed());
       auto fileName(dialog.selectedFiles().value(0));
-      auto name(m_currentView->name().trimmed());
 
-      name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
-
-      while(name.contains("__"))
-	name.replace("__", "_");
-
-      name = name.isEmpty() ? "untitled" : name;
       fileName.append(QDir::separator());
       fileName.append(name);
       fileName.append(".png");

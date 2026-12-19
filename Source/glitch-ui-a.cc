@@ -446,7 +446,7 @@ bool glitch_ui::openDiagram(const QString &fileName, QString &error)
 
   QFileInfo const fileInfo(fileName);
 
-  if(!fileInfo.isReadable() && !fileInfo.isWritable())
+  if(!fileInfo.isReadable() || !fileInfo.isWritable())
     {
       error = tr
 	("The file %1 must be both readable and writable.").
@@ -2120,6 +2120,11 @@ void glitch_ui::slotNewArduinoDiagram(void)
     return;
   else
     name = dialog.textValue().trimmed();
+
+  name.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
+
+  while(name.contains("__"))
+    name.replace("__", "_");
 
   if(name.isEmpty())
     name = "Arduino-Diagram";

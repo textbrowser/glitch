@@ -20,6 +20,8 @@
 	<li>Corrected glitch_object_arrow::glitch_object_arrow(). The
 	  text parameter must be first inspected for both "left"
 	  and "right".</li>
+	<li>Corrected glitch_ui::openDiagram(() and glitch_view::open():
+	  the diagram file must be readable and writable.</li>
 	<li>Corrected glitch_view::glitch_view(): utilize projectType
 	  instead of m_projectType when creating m_scene.</li>
 	<li>Corrected invalid font verification in
@@ -51,6 +53,8 @@
 	<li>ASH: allow return to empty command via down arrow.</li>
 	<li>Allow adding of multiple objects via single drag-and-drop from
 	  structures tree.</li>
+	<li>Canvas name will have invalid characters removed. Invalid
+	  characters are characters which may interfere with a file name.</li>
 	<li>Device reader port: assume a port value of zero.</li>
 	<li>Device reader: do not attempt a TCP connection if the host
 	  is empty.</li>
