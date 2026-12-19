@@ -116,7 +116,7 @@ void glitch_object_simple_text_arduino::resizeEvent(QResizeEvent *event)
 void glitch_object_simple_text_arduino::setName(const QString &n)
 {
   glitch_object::setName(n);
-  m_text = n.trimmed();
+  m_text = name();
 }
 
 void glitch_object_simple_text_arduino::setProperty(const Properties property,
