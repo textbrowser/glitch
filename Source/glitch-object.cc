@@ -2828,28 +2828,26 @@ void glitch_object::slotWireObjects(void)
 
   foreach(auto const &pair, m_copiedConnectionsIds)
     {
-      QList<glitch_object *> objects;
+      glitch_object *object1 = nullptr;
+      glitch_object *object2 = nullptr;
 
       foreach(auto object, scene->objects())
 	if(object)
 	  {
 	    if(object->property("clone-id").toLongLong() == pair.first)
 	      {
-		if(!objects.contains(object))
-		  objects << object;
+		if(!object1)
+		  object1 = object;
 	      }
 	    else if(object->property("clone-id").toLongLong() == pair.second)
 	      {
-		if(!objects.contains(object))
-		  objects << object;
+		if(!object2)
+		  object2 = object;
 	      }
 
-	    if(objects.value(0) && objects.value(1))
+	    if(object1 && object2)
 	      break;
 	  }
-
-      auto object1 = objects.value(0);
-      auto object2 = objects.value(1);
 
       if(!scene->areObjectsWired(object1, object2) && object1 && object2)
 	{
