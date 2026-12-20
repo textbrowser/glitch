@@ -39,9 +39,9 @@ glitch_resize_widget::glitch_resize_widget(QGraphicsItem *parent):
   m_parent = qgraphicsitem_cast<glitch_proxy_widget *> (parent);
 
   if(!m_parent)
-    qDebug() << "glitch_resize_widget::"
-	     << "glitch_resize_widget(): "
-	     << "parent is zero! Cannot create a complete resize widget.";
+    qDebug() << QObject::tr
+      ("glitch_resize_widget::glitch_resize_widget(): "
+       "parent is zero! Cannot create a complete resize widget.");
 }
 
 glitch_resize_widget::~glitch_resize_widget()

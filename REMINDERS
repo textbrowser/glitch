@@ -387,6 +387,7 @@ Completed Items
 - Tools:
   Compress selected objects
   Resize selected objects
+- Translate qDebug().
 - Transparent widgets, if system allows it.
 - Underline function clone name if parent function has members.
 - Undo macros for group actions.
@@ -445,5 +446,4 @@ Remaining Items
 - Recursive copying of nested function definitions.
 - Resizing after a font is difficult because of redo / undo.
 - Review event button() and buttons().
-- Translate qDebug().
 - Zoom in / out limits.
