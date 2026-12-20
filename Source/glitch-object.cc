@@ -802,7 +802,9 @@ void glitch_object::cloneWires
 
       pair.first = it.value()->leftProxy()->id();
       pair.second = it.value()->rightProxy()->id();
-      m_copiedConnectionsIds << pair;
+
+      if(!m_copiedConnectionsIds.contains(pair))
+	m_copiedConnectionsIds << pair;
     }
 }
 
@@ -2849,7 +2851,9 @@ void glitch_object::slotWireObjects(void)
 	      break;
 	  }
 
-      if(!scene->areObjectsWired(object1, object2) && object1 && object2)
+      if(object1 &&
+	 object2 &&
+	 scene->areObjectsWired(object1, object2) == false)
 	{
 	  auto wire = new glitch_wire(nullptr);
 
