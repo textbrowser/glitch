@@ -10,6 +10,8 @@
 	  by ignoring visited objects.</li>
 	<li>Clear m_highlightingRules in
 	  glitch_syntax_highlighter::setKeywordsColors().</li>
+	<li>Close edit windows of flow-control objects if edit windows
+	  are not supported during redo / undo events.</li>
 	<li>Corrected Wire (Connect) and Wire (Disconnect) modes. Invalid
 	  items were highlighted on hover events.</li>
 	<li>Corrected Wire (Connect) and Wire (Disconnect) modes. Items
@@ -819,7 +821,7 @@
 	  Qt 5.13 and newer.</li>
 	<li>Added context menu item to variable object for setting the
 	  variable's type.</li>
-	<li>Added default keyword to Arduino flow control object.</li>
+	<li>Added default keyword to Arduino flow-control object.</li>
 	<li>Clearer rendering of diagram previews.</li>
 	<li>Destroy a tab's save push-button whenever its diagram is
 	  destroyed. Otherwise, resources will not be released.</li>

@@ -109,6 +109,10 @@ class glitch_object_flow_control_arduino: public glitch_object
   void slotFlowControlTypeChanged(void);
   void slotHideOrShowOccupied(void);
   void slotPrepareEditWindowHeader(void);
+
+ signals:
+  void flowControlTypeChanged
+    (const FlowControlTypes type, glitch_object *object);
 };
 
 #endif

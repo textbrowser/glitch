@@ -579,6 +579,7 @@ void glitch_object_flow_control_arduino::setFlowControlType
   m_ui.flow_control_type->blockSignals(false);
   prepareEditWindowHeader();
   setName(m_ui.flow_control_type->currentText());
+  emit flowControlTypeChanged(m_flowControlType, this);
 }
 
 void glitch_object_flow_control_arduino::setProperties(const QStringList &list)
