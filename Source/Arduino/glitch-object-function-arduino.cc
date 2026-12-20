@@ -635,10 +635,10 @@ void glitch_object_function_arduino::compressWidget(const bool state)
   resize(sizeHint().width(), minimumHeight(sizeHint().height()));
 }
 
-void glitch_object_function_arduino::createEditObjects(void)
+void glitch_object_function_arduino::createOrDestroyEditObjects(void)
 {
   if(!m_isFunctionClone)
-    glitch_object::createEditObjects();
+    glitch_object::createOrDestroyEditObjects();
 
   if(!m_editView)
     {
@@ -722,7 +722,7 @@ void glitch_object_function_arduino::initialize(QWidget *parent)
 	  this,
 	  SLOT(slotReturnTypeChanged(void)),
 	  Qt::UniqueConnection);
-  createEditObjects();
+  createOrDestroyEditObjects();
   m_previousAsterisk = m_ui.asterisk->isChecked();
   m_previousReturnType = m_ui.return_type->currentText();
   prepareContextMenu();

@@ -54,7 +54,7 @@ glitch_object_flow_control_arduino::glitch_object_flow_control_arduino
 glitch_object_flow_control_arduino::glitch_object_flow_control_arduino
 (const qint64 id, QWidget *parent):glitch_object(id, parent)
 {
-  createEditObjects();
+  createOrDestroyEditObjects();
   m_flowControlType = FlowControlTypes::BREAK;
   m_type = "arduino-flow-control";
   m_ui.setupUi(this);
@@ -394,9 +394,9 @@ void glitch_object_flow_control_arduino::addActions(QMenu &menu)
   addDefaultActions(menu);
 }
 
-void glitch_object_flow_control_arduino::createEditObjects(void)
+void glitch_object_flow_control_arduino::createOrDestroyEditObjects(void)
 {
-  glitch_object::createEditObjects();
+  glitch_object::createOrDestroyEditObjects();
 
   if(!m_editView)
     {

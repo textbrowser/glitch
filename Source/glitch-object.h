@@ -366,7 +366,7 @@ class glitch_object: public QWidget
   virtual glitch_object *clone(QWidget *parent) const = 0;
   virtual void addActions(QMenu &menu) = 0;
   virtual void compressWidget(const bool state);
-  virtual void createEditObjects(void);
+  virtual void createOrDestroyEditObjects(void);
   virtual void hideOrShowOccupied(void);
   virtual void save(const QSqlDatabase &db, QString &error);
   virtual void setName(const QString &n);

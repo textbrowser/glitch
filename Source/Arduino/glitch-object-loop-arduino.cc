@@ -43,7 +43,7 @@ glitch_object_loop_arduino::glitch_object_loop_arduino
 (const qint64 id, QWidget *parent):
   glitch_object_simple_text_arduino("arduino-loop", id, parent)
 {
-  createEditObjects();
+  createOrDestroyEditObjects();
   m_properties[Properties::COMPRESSED_WIDGET] = false;
   m_properties[Properties::POSITION_LOCKED] = true;
   m_properties[Properties::TRANSPARENT] = true;
@@ -158,9 +158,9 @@ void glitch_object_loop_arduino::addActions(QMenu &menu)
   m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
 }
 
-void glitch_object_loop_arduino::createEditObjects(void)
+void glitch_object_loop_arduino::createOrDestroyEditObjects(void)
 {
-  glitch_object::createEditObjects();
+  glitch_object::createOrDestroyEditObjects();
 
   if(!m_editView)
     {

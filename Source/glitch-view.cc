@@ -2563,7 +2563,7 @@ void glitch_view::slotShowEditWindow(QMainWindow *window)
 	  w->close();
 	  m_ui.tab->removeTab(m_ui.tab->indexOf(w));
 	  prepareTabWidgetCloseButtons();
-	  w->object() ? w->object()->createEditObjects() : (void) 0;
+	  w->object() ? w->object()->createOrDestroyEditObjects() : (void) 0;
 	  w->object() ? w->object()->showEditWindow(false) : (void) 0;
 	  w->prepareForTab(false);
 	}

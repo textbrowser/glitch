@@ -1096,7 +1096,7 @@ void glitch_object::createActions(void)
       (m_properties.value(Properties::VISIBLE).toBool());
 }
 
-void glitch_object::createEditObjects(void)
+void glitch_object::createOrDestroyEditObjects(void)
 {
   if(m_editWindow)
     {
