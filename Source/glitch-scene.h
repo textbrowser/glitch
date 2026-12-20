@@ -126,7 +126,6 @@ class glitch_scene: public QGraphicsScene
   bool m_showCanvasGrids;
   glitch_common::ProjectTypes m_projectType;
   glitch_tools::Operations m_toolsOperation;
-  mutable QList<QPointer<glitch_wire> > m_wires;
   qreal m_gridSize;
   QGraphicsView *primaryView(void) const;
   bool allowDrag(QGraphicsSceneDragDropEvent *event, const QString &t) const;

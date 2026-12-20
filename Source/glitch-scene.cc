@@ -124,7 +124,17 @@ QGraphicsView *glitch_scene::primaryView(void) const
 
 QList<QPointer<glitch_wire> > glitch_scene::wires(void) const
 {
-  return m_wires;
+  QList<QPointer<glitch_wire> > wires;
+
+  foreach(auto i, items())
+    {
+      auto wire = qgraphicsitem_cast<glitch_wire *> (i);
+
+      if(wire)
+	wires << wire;
+    }
+
+  return wires;
 }
 
 QList<glitch_object *> glitch_scene::allObjects(void) const
@@ -439,17 +449,14 @@ bool glitch_scene::areObjectsWired
   if(!object1 || !object2)
     return false;
 
-  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
+  QListIterator<QPointer<glitch_wire> > it(wires());
 
   while(it.hasNext())
     {
       auto wire = it.next();
 
       if(!wire)
-	{
-	  it.remove();
-	  continue;
-	}
+	continue;
 
       if((object1->proxy() == wire->leftProxy() &&
 	  object2->proxy() == wire->rightProxy()) ||
@@ -739,10 +746,7 @@ void glitch_scene::addItem(QGraphicsItem *item, const bool visible)
   auto wire = qgraphicsitem_cast<glitch_wire *> (item);
 
   if(wire)
-    {
-      m_wires << wire;
-      wire->setVisible(visible);
-    }
+    wire->setVisible(visible);
 
   if(glitch_ui::s_copiedObjectsSet.contains(proxy ? proxy->object() : nullptr))
     /*
@@ -2070,15 +2074,12 @@ void glitch_scene::removeItem(QGraphicsItem *item)
   auto wire = qgraphicsitem_cast<glitch_wire *> (item);
 
   if(wire)
-    {
-      m_wires.removeAll(wire);
-      wire->setVisible(false);
-    }
+    wire->setVisible(false);
 }
 
 void glitch_scene::saveWires(const QSqlDatabase &db, QString &error)
 {
-  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
+  QListIterator<QPointer<glitch_wire> > it(wires());
   QSqlQuery query(db);
 
   while(it.hasNext())
@@ -2086,10 +2087,7 @@ void glitch_scene::saveWires(const QSqlDatabase &db, QString &error)
       auto wire = it.next();
 
       if(!wire)
-	{
-	  it.remove();
-	  continue;
-	}
+	continue;
 
       if(!wire->leftProxy() ||
 	 !wire->leftProxy()->object() ||
@@ -2184,7 +2182,7 @@ void glitch_scene::slotCanvasSettingsChanged(const bool state)
 
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
-  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
+  QListIterator<QPointer<glitch_wire> > it(wires());
 
   while(it.hasNext())
     {
@@ -2196,8 +2194,6 @@ void glitch_scene::slotCanvasSettingsChanged(const bool state)
 	  wire->setWireType(m_canvasSettings->wireType());
 	  wire->setWireWidth(m_canvasSettings->wireWidth());
 	}
-      else
-	it.remove();
     }
 
   m_dotsGridsColor = m_canvasSettings->dotsGridsColor();
@@ -2559,17 +2555,14 @@ void glitch_scene::wireDisconnectObjects
   auto began = false;
   auto state = false;
 
-  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
+  QListIterator<QPointer<glitch_wire> > it(wires());
 
   while(it.hasNext())
     {
       auto wire = it.next();
 
       if(!wire)
-	{
-	  it.remove();
-	  continue;
-	}
+	continue;
 
       glitch_proxy_widget *p = nullptr;
 
@@ -2596,7 +2589,6 @@ void glitch_scene::wireDisconnectObjects
 	    }
 	  else
 	    {
-	      it.remove();
 	      removeItem(wire);
 	      state = true;
 	      wire->deleteLater();
@@ -2623,17 +2615,14 @@ void glitch_scene::wireDisconnectObjects(glitch_proxy_widget *proxy)
   auto began = false;
   auto state = false;
 
-  QMutableListIterator<QPointer<glitch_wire> > it(m_wires);
+  QListIterator<QPointer<glitch_wire> > it(wires());
 
   while(it.hasNext())
     {
       auto wire = it.next();
 
       if(!wire)
-	{
-	  it.remove();
-	  continue;
-	}
+	continue;
 
       if(proxy == wire->leftProxy() || proxy == wire->rightProxy())
 	{
@@ -2653,7 +2642,6 @@ void glitch_scene::wireDisconnectObjects(glitch_proxy_widget *proxy)
 	    }
 	  else
 	    {
-	      it.remove();
 	      removeItem(wire);
 	      state = true;
 	      wire->deleteLater();
