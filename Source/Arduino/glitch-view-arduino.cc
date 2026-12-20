@@ -440,13 +440,7 @@ void glitch_view_arduino::slotIDEProcessOutput(void)
       bytes = m_ideProcess.readAllStandardError().trimmed();
 
       if(bytes.length() > 0)
-	{
-	  if(!QChar(bytes.at(bytes.length() - 1)).isPunct())
-	    bytes.append(".");
-
-	  bytes[0] = std::toupper(bytes[0]);
-	  m_ideOutput->append(bytes);
-	}
+	m_ideOutput->append(bytes);
     }
   while(bytes.length() > 0);
 
@@ -455,13 +449,7 @@ void glitch_view_arduino::slotIDEProcessOutput(void)
       bytes = m_ideProcess.readAllStandardOutput().trimmed();
 
       if(bytes.length() > 0)
-	{
-	  if(!QChar(bytes.at(bytes.length() - 1)).isPunct())
-	    bytes.append(".");
-
-	  bytes[0] = std::toupper(bytes[0]);
-	  m_ideOutput->append(bytes);
-	}
+	m_ideOutput->append(bytes);
     }
   while(bytes.length() > 0);
 }
@@ -533,11 +521,6 @@ void glitch_view_arduino::upload(const QStringList &arguments)
       m_ideOutput->append(tr("The IDE is not an executable."));
       return;
     }
-  else if(processFileName.isEmpty())
-    {
-      m_ideOutput->append(tr("Empty IDE process file name."));
-      return;
-    }
 
   m_ideOutput->append(tr("Creating %1.").arg(fileName));
   generateSourceFile();
@@ -588,11 +571,6 @@ void glitch_view_arduino::verify(const QStringList &arguments)
   if(QFileInfo(processFileName).isExecutable() == false)
     {
       m_ideOutput->append(tr("The IDE is not an executable."));
-      return;
-    }
-  else if(processFileName.isEmpty())
-    {
-      m_ideOutput->append(tr("Empty IDE process file name."));
       return;
     }
 
