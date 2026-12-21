@@ -448,18 +448,12 @@ void glitch_object_edit_window::prepareHeader(const QString &text)
       m_header->setReadOnly(true);
       m_header->setVisible(true);
       glitch_variety::highlight(m_header);
-      m_object ? m_object->setEditWindowTitle(m_header->text()) : (void) 0;
-      setWindowTitle(tr("Glitch: %1").arg(m_header->text()));
     }
   else
     {
       m_header->clear();
       m_header->setVisible(false);
-      m_object ? m_object->setEditWindowTitle(m_header->text()) : (void) 0;
     }
-
-  if(windowTitle().trimmed().isEmpty())
-    setWindowTitle(tr("Glitch"));
 }
 
 void glitch_object_edit_window::prepareIcons(void)

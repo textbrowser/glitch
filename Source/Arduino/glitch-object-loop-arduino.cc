@@ -181,7 +181,7 @@ void glitch_object_loop_arduino::createOrDestroyEditObjects(void)
   m_editWindow->setEditView(m_editView);
   m_editWindow->setUndoStack(m_undoStack);
   prepareEditObjects(findNearestGlitchView(m_parent));
-  setEditWindowTitle("loop()");
+  setEditWindowTitle(editWindowTitle());
 }
 
 void glitch_object_loop_arduino::hideOrShowOccupied(void)

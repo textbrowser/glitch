@@ -1010,7 +1010,6 @@ void glitch_object_function_arduino::slotEdit(void)
   if(!m_isFunctionClone && m_editWindow)
     {
       glitch_object::showEditWindow();
-      m_editView->setVisible(true);
       m_editWindow->setToolBarVisible // Recorded in the window's state.
 	(m_properties.value(Properties::TOOL_BAR_VISIBLE).toBool());
       prepareEditWindowHeader();
