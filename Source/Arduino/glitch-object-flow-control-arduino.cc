@@ -480,11 +480,7 @@ void glitch_object_flow_control_arduino::setFlowControlType
   if(f == "break")
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::BREAK;
       m_ui.condition->setVisible(false);
     }
@@ -496,11 +492,7 @@ void glitch_object_flow_control_arduino::setFlowControlType
   else if(f == "continue")
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::CONTINUE;
       m_ui.condition->setVisible(false);
     }
@@ -532,11 +524,7 @@ void glitch_object_flow_control_arduino::setFlowControlType
   else if(f == "goto")
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::GOTO;
       m_ui.condition->setVisible(true);
     }
@@ -548,22 +536,14 @@ void glitch_object_flow_control_arduino::setFlowControlType
   else if(f == "label")
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::LABEL;
       m_ui.condition->setVisible(true);
     }
   else if(f == "return")
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::RETURN;
       m_ui.condition->setVisible(false);
     }
@@ -580,11 +560,7 @@ void glitch_object_flow_control_arduino::setFlowControlType
   else
     {
       enabled = false;
-#ifndef Q_OS_ANDROID
-      m_editWindow ? m_editWindow->close() : true;
-#else
-      m_editWindow ? m_editWindow->hide() : true;
-#endif
+      m_editWindow ? m_editWindow->slotClose() : (void) 0;
       m_flowControlType = FlowControlTypes::BREAK;
       m_ui.condition->setVisible(false);
     }

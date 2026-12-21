@@ -104,6 +104,7 @@ class glitch_object_edit_window: public QMainWindow
   void verify(const QStringList &arguments = QStringList());
 
  public slots:
+  void slotClose(void);
   void slotCopy(void);
   void slotPaste(void);
   void slotPreferencesAccepted(void);
@@ -147,7 +148,6 @@ class glitch_object_edit_window: public QMainWindow
 
  private slots:
   void slotAboutToShowEditMenu(void);
-  void slotClose(void);
   void slotDockPropertyEditor(QWidget *widget);
   void slotHideTearOffMenu(void);
   void slotPrint(QPrinter *printer);
