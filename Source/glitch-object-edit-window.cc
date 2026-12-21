@@ -944,6 +944,17 @@ void glitch_object_edit_window::slotAboutToShowEditMenu(void)
 
 void glitch_object_edit_window::slotClose(void)
 {
+  if(m_object &&
+     m_object->canvasSettings() &&
+     m_object->canvasSettings()->tabbedEditWindows() == false)
+    {
+#ifndef Q_OS_ANDROID
+      close();
+#else
+      hide();
+#endif
+    }
+
   emit closedByButton();
 }
 
