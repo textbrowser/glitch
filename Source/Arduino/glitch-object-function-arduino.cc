@@ -1108,6 +1108,10 @@ void glitch_object_function_arduino::slotReturnTypeChanged(void)
 		     SLOT(slotReturnTypeChanged(void)));
 	  m_ui.return_type->setCurrentIndex
 	    (m_ui.return_type->findText(action->text()));
+
+	  if(m_ui.return_type->currentIndex() < 0)
+	    m_ui.return_type->setCurrentIndex(0);
+
 	  connect(m_ui.return_type,
 		  SIGNAL(currentIndexChanged(int)),
 		  this,

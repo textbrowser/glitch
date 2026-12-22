@@ -210,7 +210,7 @@ QString glitch_object_variable_arduino::code(void) const
 		    ";").trimmed();
 	  else
 	    {
-	      if(inputs.value(0).startsWith("{"))
+	      if(inputs.value(0).trimmed().startsWith("{"))
 		return (qualifier +
 			" " +
 			type +
