@@ -135,8 +135,8 @@ clone(QWidget *parent) const
   clone->resize(size());
   clone->setCanvasSettings(m_canvasSettings);
   clone->setName(clone->m_text);
-  clone->setToolTip(clone->description());
   clone->setStyleSheet(styleSheet());
+  clone->setToolTip(clone->description());
   return clone;
 }
 
