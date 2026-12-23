@@ -103,7 +103,7 @@ bool glitch_object_random_arduino::isFullyWired(void) const
 {
   switch(stringToRandomType(m_text))
     {
-    case Type::RANDOM:
+    case Type::RANDOM_SEED:
       {
 	return inputs().size() >= 1;
       }
@@ -134,6 +134,8 @@ clone(QWidget *parent) const
   clone->m_text = m_text;
   clone->resize(size());
   clone->setCanvasSettings(m_canvasSettings);
+  clone->setName(clone->m_text);
+  clone->setToolTip(clone->description());
   clone->setStyleSheet(styleSheet());
   return clone;
 }
