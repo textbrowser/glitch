@@ -70,7 +70,7 @@ QString glitch_object_random_arduino::code(void) const
 
   switch(stringToRandomType(m_text))
     {
-    case Type::RANDOM:
+    case Type::RANDOM_SEED:
       {
 	return QString("randomSeed(%1);").arg(inputs().value(0));
       }
