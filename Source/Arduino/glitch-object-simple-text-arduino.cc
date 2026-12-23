@@ -38,7 +38,7 @@ glitch_object_simple_text_arduino::glitch_object_simple_text_arduino
 (const QString &text, QWidget *parent):
   glitch_object_simple_text_arduino(1, parent)
 {
-  m_text = text;
+  setName(text);
 }
 
 glitch_object_simple_text_arduino::glitch_object_simple_text_arduino
