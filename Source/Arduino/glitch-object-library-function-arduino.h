@@ -61,7 +61,8 @@ class glitch_object_library_function_arduino:
     menu.addAction
       (tr("Function &Name..."), this, SLOT(slotSetFunctionName(void)));
 
-    if(!m_actions.contains(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT))
+    if(!m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT,
+			nullptr))
       {
 	auto action = new QAction(tr("Has Input(s)"), this);
 
@@ -83,7 +84,8 @@ class glitch_object_library_function_arduino:
       menu.addAction
 	(m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT));
 
-    if(!m_actions.contains(DefaultMenuActions::LIBRARY_FUNCTION_HAS_OUTPUT))
+    if(!m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_OUTPUT,
+			nullptr))
       {
 	auto action = new QAction(tr("Has Output"), this);
 

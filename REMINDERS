@@ -328,6 +328,7 @@ Completed Items
 - Review existence of redo / undo stack in Arduino objects.
 - Review glitch_ui::mainWindow().
 - Review lengthy tool tips.
+- Review m_actions.contains().
 - SPI, USB, Wire (https://www.arduino.cc/reference/en). See Catalog
   category.
 - SQLite modes. Not necessary.

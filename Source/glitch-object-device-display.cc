@@ -123,7 +123,7 @@ mapFromProperties(void) const
 
 void glitch_object_device_display::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::SET_DEVICE_DISPLAY_DEVICE))
+  if(!m_actions.value(DefaultMenuActions::SET_DEVICE_DISPLAY_DEVICE, nullptr))
     {
       auto action = new QAction(tr("Set Device &Information..."), this);
 
@@ -141,11 +141,21 @@ void glitch_object_device_display::addActions(QMenu &menu)
       (m_actions.value(DefaultMenuActions::SET_DEVICE_DISPLAY_DEVICE));
 
   addDefaultActions(menu);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setChecked(false);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
-  m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setChecked(false);
-  m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setEnabled(false);
-  m_actions.value(DefaultMenuActions::SOURCE_PREVIEW)->setEnabled(false);
+
+  if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+    {
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setChecked(false);
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+    }
+
+  if(m_actions.value(DefaultMenuActions::GENERATE_SOURCE, nullptr))
+    {
+      m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setChecked(false);
+      m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setEnabled(false);
+    }
+
+  if(m_actions.value(DefaultMenuActions::SOURCE_PREVIEW, nullptr))
+    m_actions.value(DefaultMenuActions::SOURCE_PREVIEW)->setEnabled(false);
 }
 
 void glitch_object_device_display::destroyDevice(void)

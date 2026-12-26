@@ -824,7 +824,7 @@ void glitch_object::compressWidget(const bool state)
 
 void glitch_object::createActions(void)
 {
-  if(!m_actions.contains(DefaultMenuActions::ADJUST_SIZE))
+  if(!m_actions.value(DefaultMenuActions::ADJUST_SIZE, nullptr))
     {
       auto action = new QAction(tr("&Adjust Size"), this);
 
@@ -839,7 +839,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::ADJUST_SIZE] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::BACKGROUND_COLOR))
+  if(!m_actions.value(DefaultMenuActions::BACKGROUND_COLOR, nullptr))
     {
       auto action = new QAction(tr("Background Color..."), this);
 
@@ -853,7 +853,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::BACKGROUND_COLOR] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::BORDER_COLOR))
+  if(!m_actions.value(DefaultMenuActions::BORDER_COLOR, nullptr))
     {
       auto action = new QAction(tr("Border Color..."), this);
 
@@ -867,7 +867,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::BORDER_COLOR] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::COMPRESS_WIDGET))
+  if(!m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
     {
       auto action = new QAction(tr("&Compress Widget"), this);
 
@@ -888,7 +888,7 @@ void glitch_object::createActions(void)
     m_actions[DefaultMenuActions::COMPRESS_WIDGET]->
       setChecked(m_properties.value(Properties::COMPRESSED_WIDGET).toBool());
 
-  if(!m_actions.contains(DefaultMenuActions::COPY))
+  if(!m_actions.value(DefaultMenuActions::COPY, nullptr))
     {
       QAction *action = nullptr;
 
@@ -907,7 +907,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::COPY] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::DELETE))
+  if(!m_actions.value(DefaultMenuActions::DELETE, nullptr))
     {
       auto action = new QAction(tr("&Delete"), this);
 
@@ -922,7 +922,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::DELETE] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::FLOATING_CONTEXT_MENU))
+  if(!m_actions.value(DefaultMenuActions::FLOATING_CONTEXT_MENU, nullptr))
     {
       auto action = new QAction(tr("Floating Context Menu..."), this);
 
@@ -937,7 +937,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::FLOATING_CONTEXT_MENU] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::FONT))
+  if(!m_actions.value(DefaultMenuActions::FONT, nullptr))
     {
       auto action = new QAction(tr("Font..."), this);
 
@@ -954,7 +954,7 @@ void glitch_object::createActions(void)
 	action->setEnabled(false);
     }
 
-  if(!m_actions.contains(DefaultMenuActions::FONT_COLOR))
+  if(!m_actions.value(DefaultMenuActions::FONT_COLOR, nullptr))
     {
       auto action = new QAction(tr("Font Color..."), this);
 
@@ -973,7 +973,7 @@ void glitch_object::createActions(void)
 	action->setEnabled(false);
     }
 
-  if(!m_actions.contains(DefaultMenuActions::GENERATE_SOURCE))
+  if(!m_actions.value(DefaultMenuActions::GENERATE_SOURCE, nullptr))
     {
       auto action = new QAction(tr("&Generate Source"), this);
 
@@ -995,7 +995,7 @@ void glitch_object::createActions(void)
     m_actions[DefaultMenuActions::GENERATE_SOURCE]->
       setChecked(m_properties.value(Properties::GENERATE_SOURCE).toBool());
 
-  if(!m_actions.contains(DefaultMenuActions::LOCK_POSITION))
+  if(!m_actions.value(DefaultMenuActions::LOCK_POSITION, nullptr))
     {
       auto action = new QAction(tr("&Lock Position"), this);
 
@@ -1016,7 +1016,7 @@ void glitch_object::createActions(void)
     m_actions[DefaultMenuActions::LOCK_POSITION]->
       setChecked(m_properties.value(Properties::POSITION_LOCKED).toBool());
 
-  if(!m_actions.contains(DefaultMenuActions::PORT_COLORS))
+  if(!m_actions.value(DefaultMenuActions::PORT_COLORS, nullptr))
     {
       auto action = new QAction(tr("Set &Port Colors..."), this);
 
@@ -1030,7 +1030,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::PORT_COLORS] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::SET_STYLE_SHEET))
+  if(!m_actions.value(DefaultMenuActions::SET_STYLE_SHEET, nullptr))
     {
       auto action = new QAction(tr("&Set Style Sheet..."), this);
 
@@ -1044,7 +1044,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::SET_STYLE_SHEET] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::SOURCE_PREVIEW))
+  if(!m_actions.value(DefaultMenuActions::SOURCE_PREVIEW, nullptr))
     {
       auto action = new QAction(tr("Source Preview..."), this);
 
@@ -1059,7 +1059,7 @@ void glitch_object::createActions(void)
       m_actions[DefaultMenuActions::SOURCE_PREVIEW] = action;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::TRANSPARENT))
+  if(!m_actions.value(DefaultMenuActions::TRANSPARENT, nullptr))
     {
       auto action = new QAction(tr("&Transparent"), this);
 
@@ -1077,7 +1077,7 @@ void glitch_object::createActions(void)
     m_actions[DefaultMenuActions::TRANSPARENT]->setChecked
       (m_properties.value(Properties::TRANSPARENT).toBool());
 
-  if(!m_actions.contains(DefaultMenuActions::VISIBLE))
+  if(!m_actions.value(DefaultMenuActions::VISIBLE, nullptr))
     {
       auto action = new QAction(tr("&Visible"), this);
 

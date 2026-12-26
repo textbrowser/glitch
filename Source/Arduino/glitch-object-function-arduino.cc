@@ -541,7 +541,7 @@ findParentFunction(void) const
 
 void glitch_object_function_arduino::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::EDIT))
+  if(!m_actions.value(DefaultMenuActions::EDIT, nullptr))
     {
       auto action = new QAction(tr("&Edit..."), this);
 
@@ -563,7 +563,7 @@ void glitch_object_function_arduino::addActions(QMenu &menu)
       return;
     }
 
-  if(!m_actions.contains(DefaultMenuActions::SET_FUNCTION_NAME))
+  if(!m_actions.value(DefaultMenuActions::SET_FUNCTION_NAME, nullptr))
     {
       auto action = new QAction(tr("Function &Name..."), this);
 
@@ -578,7 +578,7 @@ void glitch_object_function_arduino::addActions(QMenu &menu)
   else if(m_actions.value(DefaultMenuActions::SET_FUNCTION_NAME, nullptr))
     menu.addAction(m_actions.value(DefaultMenuActions::SET_FUNCTION_NAME));
 
-  if(!m_actions.contains(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE))
+  if(!m_actions.value(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE, nullptr))
     {
       QAction *action = nullptr;
       auto group = new QActionGroup(m_parent);

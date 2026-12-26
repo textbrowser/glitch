@@ -137,7 +137,7 @@ glitch_object_setup_arduino *glitch_object_setup_arduino::clone
 
 void glitch_object_setup_arduino::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::EDIT))
+  if(!m_actions.value(DefaultMenuActions::EDIT, nullptr))
     {
       auto action = new QAction(tr("&Edit setup()..."), this);
 

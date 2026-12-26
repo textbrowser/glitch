@@ -87,12 +87,24 @@ createFromValues(const QMap<QString, QVariant> &values,
 void glitch_object_frame::addActions(QMenu &menu)
 {
   addDefaultActions(menu);
-  m_actions.value(DefaultMenuActions::BACKGROUND_COLOR)->setEnabled(false);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setChecked(false);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
-  m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setChecked(false);
-  m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setEnabled(false);
-  m_actions.value(DefaultMenuActions::SOURCE_PREVIEW)->setEnabled(false);
+
+  if(m_actions.value(DefaultMenuActions::BACKGROUND_COLOR, nullptr))
+    m_actions.value(DefaultMenuActions::BACKGROUND_COLOR)->setEnabled(false);
+
+  if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+    {
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setChecked(false);
+      m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+    }
+
+  if(m_actions.value(DefaultMenuActions::GENERATE_SOURCE, nullptr))
+    {
+      m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setChecked(false);
+      m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setEnabled(false);
+    }
+
+  if(m_actions.value(DefaultMenuActions::SOURCE_PREVIEW, nullptr))
+    m_actions.value(DefaultMenuActions::SOURCE_PREVIEW)->setEnabled(false);
 }
 
 void glitch_object_frame::paintEvent(QPaintEvent *event)

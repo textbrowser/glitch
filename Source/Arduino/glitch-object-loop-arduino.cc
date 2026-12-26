@@ -138,7 +138,7 @@ clone(QWidget *parent) const
 
 void glitch_object_loop_arduino::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::EDIT))
+  if(!m_actions.value(DefaultMenuActions::EDIT, nullptr))
     {
       auto action = new QAction(tr("&Edit loop()..."), this);
 

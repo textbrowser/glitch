@@ -112,7 +112,7 @@ createFromValues(const QMap<QString, QVariant> &values,
 
 void glitch_object_block_comment_arduino::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::SET_COMMENT_TEXT))
+  if(!m_actions.value(DefaultMenuActions::SET_COMMENT_TEXT, nullptr))
     {
       auto action = new QAction(tr("Comment &Text..."), this);
 

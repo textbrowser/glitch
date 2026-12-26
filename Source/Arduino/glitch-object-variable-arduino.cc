@@ -318,7 +318,7 @@ createFromValues(const QMap<QString, QVariant> &values,
 
 void glitch_object_variable_arduino::addActions(QMenu &menu)
 {
-  if(!m_actions.contains(DefaultMenuActions::SET_VARIABLE_TYPE))
+  if(!m_actions.value(DefaultMenuActions::SET_VARIABLE_TYPE, nullptr))
     {
       auto group = new QActionGroup(m_parent);
       auto list(glitch_structures_arduino::nonArrayVariableTypes());
