@@ -103,6 +103,7 @@ clone(QWidget *parent) const
   clone->m_ui.text->setCursorPosition(0);
   clone->resize(size());
   clone->setCanvasSettings(m_canvasSettings);
+  clone->setName(clone->m_ui.text->text().trimmed());
   clone->setStyleSheet(styleSheet());
   return clone;
 }
@@ -143,8 +144,7 @@ void glitch_object_syntax_arduino::save
   glitch_object::saveProperties(properties, db, error);
 }
 
-void glitch_object_syntax_arduino::setProperties
-(const QStringList &list)
+void glitch_object_syntax_arduino::setProperties(const QStringList &list)
 {
   glitch_object::setProperties(list);
   m_properties[Properties::SYNTAX] = "#define";
