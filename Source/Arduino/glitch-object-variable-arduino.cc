@@ -601,7 +601,8 @@ void glitch_object_variable_arduino::setProperty
       }
     case Properties::VARIABLE_TYPE:
       {
-	auto menu = m_actions.value(DefaultMenuActions::SET_VARIABLE_TYPE) ?
+	auto menu = m_actions.value
+	  (DefaultMenuActions::SET_VARIABLE_TYPE, nullptr) ?
 	  m_actions.value(DefaultMenuActions::SET_VARIABLE_TYPE)->menu() :
 	  nullptr;
 

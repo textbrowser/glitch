@@ -179,7 +179,9 @@ createFromValues(const QMap<QString, QVariant> &values,
 void glitch_object_boolean_operator_arduino::addActions(QMenu &menu)
 {
   addDefaultActions(menu);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+
+  if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+    m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
 }
 
 void glitch_object_boolean_operator_arduino::paintEvent(QPaintEvent *event)

@@ -155,7 +155,9 @@ void glitch_object_loop_arduino::addActions(QMenu &menu)
     menu.addAction(m_actions.value(DefaultMenuActions::EDIT));
 
   addDefaultActions(menu);
-  m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
+
+  if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
+    m_actions.value(DefaultMenuActions::COMPRESS_WIDGET)->setEnabled(false);
 }
 
 void glitch_object_loop_arduino::createOrDestroyEditObjects(void)

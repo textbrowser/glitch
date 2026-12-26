@@ -1827,7 +1827,7 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::COMPRESSED_WIDGET:
       {
-	if(m_actions.contains(DefaultMenuActions::COMPRESS_WIDGET))
+	if(m_actions.value(DefaultMenuActions::COMPRESS_WIDGET, nullptr))
 	  m_actions.value
 	    (DefaultMenuActions::COMPRESS_WIDGET)->setChecked(value.toBool());
 
@@ -1841,7 +1841,7 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::GENERATE_SOURCE:
       {
-	if(m_actions.contains(DefaultMenuActions::GENERATE_SOURCE))
+	if(m_actions.value(DefaultMenuActions::GENERATE_SOURCE, nullptr))
 	  m_actions.value(DefaultMenuActions::GENERATE_SOURCE)->setChecked
 	    (value.toBool());
 
@@ -1857,7 +1857,8 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::LIBRARY_FUNCTION_HAS_INPUT:
       {
-	if(m_actions.contains(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT))
+	if(m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT,
+			   nullptr))
 	  m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_INPUT)->
 	    setChecked(value.toBool());
 
@@ -1865,7 +1866,8 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::LIBRARY_FUNCTION_HAS_OUTPUT:
       {
-	if(m_actions.contains(DefaultMenuActions::LIBRARY_FUNCTION_HAS_OUTPUT))
+	if(m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_OUTPUT,
+			   nullptr))
 	  m_actions.value(DefaultMenuActions::LIBRARY_FUNCTION_HAS_OUTPUT)->
 	    setChecked(value.toBool());
 
@@ -1873,7 +1875,7 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::POSITION_LOCKED:
       {
-	if(m_actions.contains(DefaultMenuActions::LOCK_POSITION))
+	if(m_actions.value(DefaultMenuActions::LOCK_POSITION, nullptr))
 	  m_actions.value(DefaultMenuActions::LOCK_POSITION)->setChecked
 	    (value.toBool());
 
@@ -1913,7 +1915,7 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::TRANSPARENT:
       {
-	if(m_actions.contains(DefaultMenuActions::TRANSPARENT))
+	if(m_actions.value(DefaultMenuActions::TRANSPARENT, nullptr))
 	  m_actions.value(DefaultMenuActions::TRANSPARENT)->setChecked
 	    (value.toBool());
 
@@ -1922,7 +1924,7 @@ void glitch_object::setProperty(const Properties property,
       }
     case Properties::VISIBLE:
       {
-	if(m_actions.contains(DefaultMenuActions::VISIBLE))
+	if(m_actions.value(DefaultMenuActions::VISIBLE, nullptr))
 	  m_actions.value(DefaultMenuActions::VISIBLE)->setChecked
 	    (value.toBool());
 

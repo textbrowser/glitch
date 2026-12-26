@@ -756,7 +756,8 @@ void glitch_object_function_arduino::save
 
 void glitch_object_function_arduino::setIsPointer(const bool state)
 {
-  auto menu = m_actions.value(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE) ?
+  auto menu = m_actions.value
+    (DefaultMenuActions::SET_FUNCTION_RETURN_TYPE, nullptr) ?
     m_actions.value(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE)->menu() :
     nullptr;
 
@@ -897,7 +898,8 @@ void glitch_object_function_arduino::setProperties(const QString &properties)
 
 void glitch_object_function_arduino::setReturnType(const QString &returnType)
 {
-  auto menu = m_actions.value(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE) ?
+  auto menu = m_actions.value
+    (DefaultMenuActions::SET_FUNCTION_RETURN_TYPE, nullptr) ?
     m_actions.value(DefaultMenuActions::SET_FUNCTION_RETURN_TYPE)->menu() :
     nullptr;
 
