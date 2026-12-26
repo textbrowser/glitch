@@ -156,7 +156,9 @@ clone(QWidget *parent) const
   clone->m_text = m_text;
   clone->resize(size());
   clone->setCanvasSettings(m_canvasSettings);
+  clone->setName(clone->m_text);
   clone->setStyleSheet(styleSheet());
+  clone->setToolTip(clone->description());
   return clone;
 }
 
