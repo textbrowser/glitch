@@ -75,7 +75,7 @@ QString glitch_object_loop_arduino::code(void) const
 	 << Qt::endl;
 #endif
 
-  if(m_editView->scene())
+  if(m_editView && m_editView->scene())
     {
       foreach(auto w, m_editView->scene()->orderedObjects())
 	{
@@ -209,7 +209,7 @@ void glitch_object_loop_arduino::save(const QSqlDatabase &db, QString &error)
   if(!error.isEmpty())
     return;
 
-  m_editView->save(db, error);
+  m_editView ? m_editView->save(db, error) : (void) 0;
 }
 
 void glitch_object_loop_arduino::slotCopy(void)
@@ -220,8 +220,10 @@ void glitch_object_loop_arduino::slotCopy(void)
 void glitch_object_loop_arduino::slotEdit(void)
 {
   glitch_object::showEditWindow();
-  m_editWindow->setToolBarVisible // Recorded in the window's state.
-    (m_properties.value(Properties::TOOL_BAR_VISIBLE).toBool());
+  m_editWindow ?
+    m_editWindow->setToolBarVisible // Recorded in the window's state.
+    (m_properties.value(Properties::TOOL_BAR_VISIBLE).toBool()) :
+    (void) 0;
 }
 
 void glitch_object_loop_arduino::slotHideOrShowOccupied(void)
