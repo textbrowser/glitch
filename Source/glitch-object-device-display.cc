@@ -282,18 +282,17 @@ void glitch_object_device_display::prepareDevice(void)
       m_device->setProperty("read_size", map.value("read_size").toLongLong());
       m_device->setProperty("show_errors", map.value("show_errors").toBool());
       map.value("read_size").toLongLong() > -1 ?
-	(connect(qobject_cast<QProcess *> (m_device),
-		 &QProcess::readyReadStandardOutput,
-		 this,
-		 &glitch_object_device_display::slotReadDevice),
-	 m_timer.start(qBound(MINIMUM_READ_INTERVAL,
-			      map.value("read_interval").toInt(),
-			      MAXIMUM_READ_INTERVAL))) :
-	(connect(qobject_cast<QProcess *> (m_device),
-		 SIGNAL(finished(int)),
-		 this,
-		 SLOT(slotProcessFinished(void))),
-	 m_timer.start(100));
+	connect(qobject_cast<QProcess *> (m_device),
+		&QProcess::readyReadStandardOutput,
+		this,
+		&glitch_object_device_display::slotReadDevice) :
+	connect(qobject_cast<QProcess *> (m_device),
+		SIGNAL(finished(int)),
+		this,
+		SLOT(slotProcessFinished(void)));
+      m_timer.start(qBound(MINIMUM_READ_INTERVAL,
+			   map.value("read_interval").toInt(),
+			   MAXIMUM_READ_INTERVAL));
       qobject_cast<QProcess *> (m_device)->setArguments
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 14, 0))
 	(url.query().split('&', Qt::SkipEmptyParts));
