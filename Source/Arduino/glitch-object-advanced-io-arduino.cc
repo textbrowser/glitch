@@ -126,7 +126,7 @@ QString glitch_object_advanced_io_arduino::code(void) const
       }
     case Type::SHIFT_IN:
       {
-	return QString("shiftIn(%1, %2, %3)").
+	return QString("shiftIn(%1, %2, %3);").
 	  arg(inputs().value(0)).
 	  arg(inputs().value(1)).
 	  arg(inputs().value(2));
