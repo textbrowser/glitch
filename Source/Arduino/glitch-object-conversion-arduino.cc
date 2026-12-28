@@ -142,7 +142,9 @@ glitch_object_conversion_arduino *glitch_object_conversion_arduino::clone
   clone->resize(size());
   clone->setCanvasSettings(m_canvasSettings);
   clone->setConversionType(m_text);
+  clone->setName(clone->m_text);
   clone->setStyleSheet(styleSheet());
+  clone->setToolTip(clone->description());
   return clone;
 }
 
