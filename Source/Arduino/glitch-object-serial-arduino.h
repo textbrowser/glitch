@@ -120,7 +120,7 @@ class glitch_object_serial_arduino: public glitch_object_simple_text_arduino
 	}
       case Type::PEEK:
 	{
-	  return "int read(void)";
+	  return "int peek(void)";
 	}
       case Type::PRINT:
 	{
