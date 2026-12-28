@@ -136,14 +136,6 @@ QStringList glitch_structures_arduino::nonArrayVariableTypes(void)
   return s_nonArrayVariableTypes;
 }
 
-QStringList glitch_structures_arduino::sortedKeywords(void)
-{
-  auto list(keywords());
-
-  std::sort(list.begin(), list.end());
-  return list;
-}
-
 QStringList glitch_structures_arduino::structureNames(void)
 {
   if(!s_structureNamesMap.isEmpty())

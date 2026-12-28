@@ -448,4 +448,5 @@ Remaining Items
 - Resizing after a font is difficult because of redo / undo.
 - Review event button() and buttons().
 - Review structures tree collapsed / expanded state on filtering.
+- Show parent categories in structures tree on filtering.
 - Zoom in / out limits.
