@@ -443,10 +443,6 @@ void glitch_object_compound_operator_arduino::setProperty
     {
     case Properties::COMPOUND_OPERATOR:
       {
-	m_ui.compound_operator->blockSignals(true);
-	m_ui.compound_operator->setCurrentIndex
-	  (m_ui.compound_operator->findText(value.toString()));
-	m_ui.compound_operator->blockSignals(false);
 	setOperatorType(value.toString());
 	break;
       }
