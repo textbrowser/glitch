@@ -376,7 +376,7 @@ void glitch_view_arduino::generateSourceFile(void) const
 
   QFile file(fileName);
 
-  if(file.open(QIODevice::WriteOnly))
+  if(file.open(QIODevice::Text | QIODevice::WriteOnly))
     {
       QTextStream stream(&file);
 
