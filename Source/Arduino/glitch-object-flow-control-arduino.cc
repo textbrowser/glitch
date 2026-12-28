@@ -161,7 +161,7 @@ QString glitch_object_flow_control_arduino::code(void) const
 	 << Qt::endl;
 #endif
 
-  if(m_editView->scene())
+  if(m_editView && m_editView->scene())
     {
       foreach(auto w, m_editView->scene()->orderedObjects())
 	{
@@ -466,7 +466,7 @@ void glitch_object_flow_control_arduino::save
 			 m_flowControlType == FlowControlTypes::IF ||
 			 m_flowControlType == FlowControlTypes::SWITCH ||
 			 m_flowControlType == FlowControlTypes::WHILE))
-    m_editView->save(db, error);
+    m_editView ? m_editView->save(db, error) : (void) 0;
 }
 
 void glitch_object_flow_control_arduino::setFlowControlType
