@@ -366,10 +366,15 @@ void glitch_view_arduino::generateSourceClipboard(void) const
 
 void glitch_view_arduino::generateSourceFile(void) const
 {
+  auto const fileName(m_canvasSettings->outputFile());
+
+  if(fileName.trimmed().isEmpty())
+    return;
+
   QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
   glitch_view::generateSourceFile();
 
-  QFile file(m_canvasSettings->outputFile());
+  QFile file(fileName);
 
   if(file.open(QIODevice::WriteOnly))
     {
