@@ -39,7 +39,6 @@ glitch_object_constant_arduino::glitch_object_constant_arduino
  QWidget *parent):glitch_object_constant_arduino(1, parent)
 {
   setConstantType(constantType);
-  m_properties[Properties::CONSTANT_OTHER] = "";
   m_properties[Properties::CONSTANT_TYPE] = m_ui.constant->currentText();
 }
 
@@ -59,7 +58,6 @@ glitch_object_constant_arduino::glitch_object_constant_arduino
 	  &QLineEdit::editingFinished,
 	  this,
 	  &glitch_object_constant_arduino::slotOtherConstantChanged);
-  m_properties[Properties::CONSTANT_OTHER] = "";
   m_properties[Properties::CONSTANT_TYPE] = m_ui.constant->currentText();
   prepareContextMenu();
   glitch_object_constant_arduino::setName(m_type);
@@ -224,6 +222,7 @@ void glitch_object_constant_arduino::setConstantType
 	  (QString(constantType).remove("glitch-arduino-constants-").
 	   toUpper());
 
+      m_properties[Properties::CONSTANT_OTHER] = m_ui.other->text();
       m_ui.other->setVisible(true);
     }
 
