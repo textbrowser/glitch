@@ -39,7 +39,6 @@ Glitch, originally QtNQC, was discovered in 2004!
 <li>Tabbed edit windows!</li>
 </ul>
 
-![Glitch](https://github.com/textbrowser/glitch/blob/master/Images/glitch-android-1.png)
-![Glitch](https://github.com/textbrowser/glitch/blob/master/Images/glitch-android-2.png)
 ![Glitch](https://github.com/textbrowser/glitch/blob/master/Images/glitch-arduino.png)
+![Glitch](https://github.com/textbrowser/glitch/blob/master/Images/glitch-kubuntu.png)
 ![Glitch](https://github.com/textbrowser/glitch/blob/master/Images/glitch-macos.png)
