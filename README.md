@@ -2,8 +2,8 @@ Glitch is a graphical lightweight interactive tool and compiler hybrid.
 Generate Arduino software via beautiful graphical diagrams (blueprints).
 Now with device readers and natural language processors!
 
-<b>Version 2026.05.22 is the newest LTS release.</b><br>
-<b>Version 2026.08.03 is the newest source release.</b>
+<b>Version 2027.01.01 is the newest LTS release.</b><br>
+<b>Version 2027.01.01 is the newest source release.</b>
 
 <h3><b>Summary of Glitch</b></h3>
 
@@ -36,6 +36,115 @@ Now with device readers and natural language processors!
 </ul>
 
 <h3><b>Release Notes</b></h3>
+
+<p>2027.01.01<p>
+<ul>
+<li>Added a semicolon to shiftIn() in
+glitch_object_advanced_io_arduino::code().</li>
+<li>An initial selection rectangle moves the first contacted widget.
+  Corrected by initializing position members.</li>
+<li>Allow adding of multiple objects via single drag-and-drop from
+  structures tree.</li>
+<li>ASH: allow return to empty command via down arrow.</li>
+<li>Avoid infinite recursion in glitch_object::allObjects()
+  by ignoring visited objects.</li>
+<li>Canvas name will have invalid characters removed. Invalid
+  characters are characters which may interfere with a file name.</li>
+<li>Clear m_highlightingRules in
+  glitch_syntax_highlighter::setKeywordsColors().</li>
+<li>Close edit windows of flow-control objects if edit windows
+  are not supported during redo / undo events.</li>
+<li>Corrected Wire (Connect) and Wire (Disconnect) modes. Invalid
+  items were highlighted on hover events.</li>
+<li>Corrected Wire (Connect) and Wire (Disconnect) modes. Items
+  must also be selectable.</li>
+<li>Corrected glitch_floating_context_menu::setPushButtonColors() and
+  glitch_floating_context_menu::slotActionChanged().
+  Push-buttons are children of m_ui.property_frame.</li>
+<li>Corrected glitch_object_arrow::glitch_object_arrow(). The
+  text parameter must be first inspected for both "left"
+  and "right".</li>
+<li>Corrected glitch_object_random_arduino::code(): RANDOM
+  created randomSeed().</li>
+<li>Corrected glitch_object_random_arduino::isFullyWired():
+  RANDOM_SEED has at most one input.</li>
+<li>Corrected glitch_ui::openDiagram(() and glitch_view::open():
+  the diagram file must be readable and writable.</li>
+<li>Corrected glitch_view::glitch_view(): utilize projectType
+  instead of m_projectType when creating m_scene.</li>
+<li>Corrected initialization of Properties::CONSTANT_OTHER for
+  Constant object.</li>
+<li>Corrected invalid font verification in
+  glitch_preferences::slotSelectFont().</li>
+<li>Corrected tool tip for Serial.peek() object.</li>
+<li>Create the local glitch directory before issuing
+  QSettings::setPath().</li>
+<li>Device reader: if a read size is negative one for a process
+  device, launch the process after the specified interval expires
+  instead of after 100 ms.</li>
+<li>Device reader port: assume a port value of zero.</li>
+<li>Device reader: do not attempt a TCP connection if the host
+  is empty.</li>
+<li>Device reader: limit the accumulated content read from the
+  device before processing to 10 MiB.</li>
+<li>Do not allow empty function names in User Functions.</li>
+<li>Do not synchronize Find Objects tree if Find Objects is
+  invisible.</li>
+<li>Dragging while disconnecting wires caused termination. Removed
+  m_wires from glitch_scene.</li>
+<li>Happy New Year!</li>
+<li>Initialize preferences/QT_STYLE_OVERRIDE to Fusion on
+  MacOS and Windows if the setting is not defined.</li>
+<li>Inspect proxy objects in glitch_object::cloneWires().</li>
+<li>Inspect treeWidget() in glitch_find_objects_position_item::
+  operator<().</li>
+<li>MacOS deployment target (QMAKE_MACOSX_DEPLOYMENT_TARGET) is
+  now 14.4 for Apple Silicon.</li>
+<li>New swifty version-download file.</li>
+<li>Prevent negative sizes in glitch_object::setProperties().
+  Minimum of QSize(5, 5).</li>
+<li>Prevent glitch_proxy_widget::setWidget() from setting
+  a new widget if one has already been set.</li>
+<li>Prefer QDir::mkpath() for creating the local glitch
+  directories.</li>
+<li>QPoint::isNull() is true if an object is located at (0, 0).
+  A redo-undo event in glitch_alignment will not be recorded
+  correctly for a widget positioned at (0, 0).</li>
+<li>Qt 6.12.1 LTS on MacOS.</li>
+<li>Recent files: regular files only.</li>
+<li>Removed CocoaInitializer from MacOS.</li>
+<li>Replaced the table in the Redo / Undo Stack panel with a
+  QUndoView.</li>
+<li>Retain shortcut states in glitch_docked_container::add(). Restore
+  in glitch_docked_container::detach().</li>
+<li>Sanitize the base file name (derived from the canvas name) in
+  void glitch_ui::slotSaveAsPNG().</li>
+<li>Scrolling through a combination box list via arrow keys
+  moved the parent widget in the scene. Corrected.</li>
+<li>Serial Port: disconnect on configuration error.</li>
+<li>Serial Port: do not buffer more than 10 MiB of data on read
+  events.</li>
+<li>Show parent categories in structures tree on filtering.</li>
+<li>Some QAction objects will be children of the menus in which the
+  objects reside.</li>
+<li>Sort model contents in glitch_variety::sortCombinationBox() instead
+  of recreating items.</li>
+<li>The member m_index in glitch_canvas_settings_item_delegate is now
+  a QPersistentModelIndex instead of a QModelIndex.</li>
+<li>The method glitch_scene::primaryView() will return the
+  non-preview primary view.</li>
+<li>The QJniObject object in main() must be valid before
+  issuing callMethod().</li>
+<li>Validate glitch_ui::mainWindow().</li>
+<li>Verify that preferences/QT_STYLE_OVERRIDE exists in
+  QStyleFactory::keys() before setting QT_STYLE_OVERRIDE.</li>
+<li>Wire objects via the original identifiers after paste events.
+  This corrects objects which occupy identical positions.</li>
+<li>Yet another LTS release: Kubuntu 26.04 AMD64,
+  MacOS 15 Universal,
+  PiOS 13 ARM64,
+  Windows 11 AMD64.</li>
+</ul>
 
 <p>2026.08.03</p>
 <ul>
