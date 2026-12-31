@@ -363,6 +363,7 @@ Completed Items
 - Show function parameter header for Arduino function object.
 - Show identifiers in Find Objects.
 - Show object coordinates in redo / undo text.
+- Show parent categories in structures tree on filtering.
 - Show statistics in ASH::list.
 - Show tooltip source of editable widgets. A source preview is provided.
 - Single redo / undo stack per diagram.
@@ -448,5 +449,4 @@ Remaining Items
 - Resizing after a font is difficult because of redo / undo.
 - Review event button() and buttons().
 - Review structures tree collapsed / expanded state on filtering.
-- Show parent categories in structures tree on filtering.
 - Zoom in / out limits.
