@@ -329,6 +329,7 @@ Completed Items
 - Review glitch_ui::mainWindow().
 - Review lengthy tool tips.
 - Review m_actions.contains().
+- Review structures tree collapsed / expanded state on filtering.
 - SPI, USB, Wire (https://www.arduino.cc/reference/en). See Catalog
   category.
 - SQLite modes. Not necessary.
@@ -448,5 +449,4 @@ Remaining Items
 - Recursive copying of nested function definitions.
 - Resizing after a font is difficult because of redo / undo.
 - Review event button() and buttons().
-- Review structures tree collapsed / expanded state on filtering.
 - Zoom in / out limits.
