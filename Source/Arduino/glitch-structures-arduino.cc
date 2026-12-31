@@ -568,7 +568,7 @@ void glitch_structures_arduino::slotFilter(void)
 		item->setHidden(false);
 	      }
 	    else
-	      item->setHidden(child->isHidden());
+	      item->setHidden(true);
 	  }
       }
 }
