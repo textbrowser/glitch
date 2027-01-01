@@ -41,7 +41,14 @@ else
 fi
 
 rm -f Glitch.d.dmg
+echo "Building."
 make -j $(sysctl -n hw.ncpu) 1>/dev/null 2>/dev/null
+
+if [ ! $? -eq 0 ]
+then
+    echo "Build failure. Continuing."
+fi
+
 make install 1>/dev/null 2>/dev/null
 
 if [ ! $? -eq 0 ]
