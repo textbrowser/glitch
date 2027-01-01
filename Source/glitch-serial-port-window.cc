@@ -37,7 +37,9 @@
 #include "glitch-serial-port-window.h"
 #include "glitch-variety.h"
 
+#ifdef GLITCH_SERIAL_PORT_SUPPORTED
 const int static MAXIMUM_READ_BUFFER_SIZE = 10 * 1024 * 1024;
+#endif
 
 glitch_serial_port_window::glitch_serial_port_window(QWidget *parent):
   QDialog(parent)
