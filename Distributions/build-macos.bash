@@ -42,8 +42,16 @@ fi
 
 rm -f Glitch.d.dmg
 make -j $(sysctl -n hw.ncpu) 1>/dev/null 2>/dev/null
-make install
+make install 1>/dev/null 2>/dev/null
+
+if [ ! $? -eq 0 ]
+then
+    echo "Build (make install) failure. Continuing."
+fi
+
+echo "Signing ./Glitch.d/Glitch.app."
 codesign --deep --force -s "textbrowser" ./Glitch.d/Glitch.app
+echo "Creating Glitch.d.dmg."
 make dmg
 
 if [ ! -r Glitch.d.dmg ]
